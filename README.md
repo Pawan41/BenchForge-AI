@@ -2,7 +2,9 @@
 
 **AI-assisted Coding Task Factory | Innodata AI Hackathon — Track 1**
 
-Team **CrackInnoData** · Team leader: Pawan Kumar
+Team **CrackInnoData** · 
+Team leader: Pawan Kumar
+Team Member : Mansi Surti
 
 BenchForge AI transforms a pinned open-source repository into feature-development coding tasks with natural-language instructions, reference patches, executable tests, Docker environments and Harbor-compatible metadata. It combines model-assisted generation with deterministic validation, rejection feedback and mutation-driven test improvement.
 
@@ -238,8 +240,13 @@ The upstream checkout under `workspace/` is recreated locally and excluded from 
 
 ## Team
 
-**CrackInnoData** — Innodata AI Hackathon, Track 1: Coding Task Factory.
+**CrackInnoData** — Innodata AI Hackathon, 
+
+Track 1: Coding Task Factory.
 
 Team leader: Pawan Kumar.
+Team Member : Mansi Surti.
+
+
 
 Upstream Click remains subject to its BSD-3-Clause license. No separate project license is asserted here; preserve upstream notices and review redistribution terms before publishing.
