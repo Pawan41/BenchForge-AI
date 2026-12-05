@@ -1,0 +1,50 @@
+.....FFF                                                                 [100%]
+=================================== FAILURES ===================================
+_________________________ test_format_table_max_width __________________________
+
+    def test_format_table_max_width():
+        from click.formatting import format_table
+        headers = ["LongHeaderOne", "LongHeaderTwo"]
+        rows = [["A" * 30, "B" * 30]]
+        result = format_table(headers, rows, max_width=40)
+        lines = result.splitlines()
+    
+        for line in lines:
+>           assert term_len(line) <= 40
+E           AssertionError: assert 62 <= 40
+E            +  where 62 = term_len('LongHeaderOne                   LongHeaderTwo                 ')
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-iomvu_th/test_feature.py:87: AssertionError
+_________________ test_format_table_preserves_wrapped_content __________________
+
+    def test_format_table_preserves_wrapped_content():
+        from click.formatting import format_table
+    
+        result = format_table(
+            None,
+            [["A" * 30, "B" * 30]],
+            max_width=40,
+        )
+    
+        assert result.count("A") == 30
+        assert result.count("B") == 30
+>       assert all(term_len(line) <= 40 for line in result.splitlines())
+E       assert False
+E        +  where False = all(<generator object test_format_table_preserves_wrapped_content.<locals>.<genexpr> at 0x102334450>)
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-iomvu_th/test_feature.py:101: AssertionError
+______________________ test_format_table_impossible_width ______________________
+
+    def test_format_table_impossible_width():
+        from click.formatting import format_table
+    
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-iomvu_th/test_feature.py:107: Failed
+- generated xml file: /Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/mutation/1796460167791939000/M006/feature.xml -
+=========================== short test summary info ============================
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-iomvu_th/test_feature.py::test_format_table_max_width
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-iomvu_th/test_feature.py::test_format_table_preserves_wrapped_content
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-iomvu_th/test_feature.py::test_format_table_impossible_width
+3 failed, 5 passed in 0.04s

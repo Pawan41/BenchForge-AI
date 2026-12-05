@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="0.018" timestamp="2026-12-05T06:03:02.590558+00:00" hostname="fa48f61dc9a5"><testcase classname="test_feature" name="test_regex_valid_string_pattern" time="0.000" /><testcase classname="test_feature" name="test_regex_invalid_raises_bad_parameter" time="0.001"><failure message="assert &quot;'invalid-ssn' does not match the pattern '^\\d{3}-\\d{2}-\\d{4}$'.&quot; in &quot;Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--ssn': 'invalid-ssn' does not match the pattern '^\\\\d{3}-\\\\d{2}-\\\\d{4}$'.\n&quot;&#10; +  where &quot;Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--ssn': 'invalid-ssn' does not match the pattern '^\\\\d{3}-\\\\d{2}-\\\\d{4}$'.\n&quot; = &lt;Result SystemExit(2)&gt;.output">def test_regex_invalid_raises_bad_parameter():
+        regex_type = Regex(r"^\d{3}-\d{2}-\d{4}$")
+    
+        @click.command()
+        @click.option("--ssn", type=regex_type)
+        def cli(ssn):
+            click.echo(f"SSN: {ssn}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--ssn", "invalid-ssn"])
+        assert result.exit_code != 0
+&gt;       assert "'invalid-ssn' does not match the pattern '^\\d{3}-\\d{2}-\\d{4}$'." in result.output
+E       assert "'invalid-ssn' does not match the pattern '^\\d{3}-\\d{2}-\\d{4}$'." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--ssn': 'invalid-ssn' does not match the pattern '^\\\\d{3}-\\\\d{2}-\\\\d{4}$'.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--ssn': 'invalid-ssn' does not match the pattern '^\\\\d{3}-\\\\d{2}-\\\\d{4}$'.\n" = &lt;Result SystemExit(2)&gt;.output
+
+/tests/test_feature.py:33: AssertionError</failure></testcase><testcase classname="test_feature" name="test_regex_compiled_pattern_and_flags" time="0.000" /><testcase classname="test_feature" name="test_regex_match_entire_false" time="0.000" /><testcase classname="test_feature" name="test_regex_metavar_and_help" time="0.000" /></testsuite></testsuites>

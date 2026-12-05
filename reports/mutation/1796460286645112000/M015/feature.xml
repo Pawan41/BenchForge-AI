@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="6" time="0.041" timestamp="2026-12-05T14:14:49.490054+05:30" hostname="192.168.1.12"><testcase classname="test_feature" name="test_isolated_filesystem_initial_files" time="0.001" /><testcase classname="test_feature" name="test_initial_files_empty_mapping" time="0.000" /><testcase classname="test_feature" name="test_initial_files_reject_parent_traversal" time="0.002"><failure message="AssertionError: assert [PosixPath('/...tmps3khlxe4')] == []&#10;  &#10;  Left contains one more item: PosixPath('/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/pytest-of-pawankumar/pytest-16/test_initial_files_reject_pare0/tmps3khlxe4')&#10;  Use -v to get more diff">tmp_path = PosixPath('/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/pytest-of-pawankumar/pytest-16/test_initial_files_reject_pare0')
+
+    def test_initial_files_reject_parent_traversal(tmp_path):
+        runner = click.testing.CliRunner()
+    
+        with pytest.raises(ValueError):
+            with runner.isolated_filesystem(
+                temp_dir=tmp_path,
+                initial_files={"../escaped.txt": "unsafe"},
+            ):
+                pass
+    
+        assert not (tmp_path / "escaped.txt").exists()
+&gt;       assert list(tmp_path.iterdir()) == []
+E       AssertionError: assert [PosixPath('/...tmps3khlxe4')] == []
+E         
+E         Left contains one more item: PosixPath('/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/pytest-of-pawankumar/pytest-16/test_initial_files_reject_pare0/tmps3khlxe4')
+E         Use -v to get more diff
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:54: AssertionError</failure></testcase><testcase classname="test_feature" name="test_initial_files_reject_absolute_path" time="0.000" /><testcase classname="test_feature" name="test_initial_files_cleanup_after_exit" time="0.000" /><testcase classname="test_feature" name="test_initial_files_invalid_content" time="0.000"><failure message="AssertionError: assert [PosixPath('/...tmp37ih9rdb')] == []&#10;  &#10;  Left contains one more item: PosixPath('/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/pytest-of-pawankumar/pytest-16/test_initial_files_invalid_con0/tmp37ih9rdb')&#10;  Use -v to get more diff">tmp_path = PosixPath('/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/pytest-of-pawankumar/pytest-16/test_initial_files_invalid_con0')
+
+    def test_initial_files_invalid_content(tmp_path):
+        runner = click.testing.CliRunner()
+    
+        with pytest.raises(TypeError, match="initial_files values must be str or bytes"):
+            with runner.isolated_filesystem(
+                temp_dir=tmp_path,
+                initial_files={"invalid.txt": 123},
+            ):
+                pass
+    
+&gt;       assert list(tmp_path.iterdir()) == []
+E       AssertionError: assert [PosixPath('/...tmp37ih9rdb')] == []
+E         
+E         Left contains one more item: PosixPath('/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/pytest-of-pawankumar/pytest-16/test_initial_files_invalid_con0/tmp37ih9rdb')
+E         Use -v to get more diff
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:94: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,93 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+____________________ test_custom_filename_placeholder_bytes ____________________
+
+    def test_custom_filename_placeholder_bytes():
+        from click.utils import format_filename
+    
+        bad_bytes = b"foo_\xff_bar.txt"
+>       result = format_filename(bad_bytes, placeholder="?")
+E       TypeError: format_filename() got an unexpected keyword argument 'placeholder'
+
+/tests/test_feature.py:10: TypeError
+__________________ test_custom_filename_placeholder_surrogate __________________
+
+    def test_custom_filename_placeholder_surrogate():
+        from click.utils import format_filename
+    
+        surrogate_str = "foo_\udcff_bar.txt"
+>       result = format_filename(surrogate_str, placeholder="<invalid>")
+E       TypeError: format_filename() got an unexpected keyword argument 'placeholder'
+
+/tests/test_feature.py:18: TypeError
+____________________ test_custom_filename_placeholder_empty ____________________
+
+    def test_custom_filename_placeholder_empty():
+        from click.utils import format_filename
+    
+        surrogate_str = "foo_\udcff_bar.txt"
+>       result = format_filename(surrogate_str, placeholder="")
+E       TypeError: format_filename() got an unexpected keyword argument 'placeholder'
+
+/tests/test_feature.py:26: TypeError
+__________________ test_custom_filename_placeholder_pathlike ___________________
+
+    def test_custom_filename_placeholder_pathlike():
+        from click.utils import format_filename
+    
+        path_obj = Path("path/to/foo_\udcff_bar.txt")
+>       result = format_filename(path_obj, placeholder="?")
+E       TypeError: format_filename() got an unexpected keyword argument 'placeholder'
+
+/tests/test_feature.py:34: TypeError
+___________________ test_custom_filename_placeholder_shorten ___________________
+
+    def test_custom_filename_placeholder_shorten():
+        from click.utils import format_filename
+    
+        path_str = "path/to/foo_\udcff_bar.txt"
+>       result = format_filename(path_str, shorten=True, placeholder="?")
+E       TypeError: format_filename() got an unexpected keyword argument 'placeholder'
+
+/tests/test_feature.py:42: TypeError
+______________________ test_valid_unicode_ufffd_preserved ______________________
+
+    def test_valid_unicode_ufffd_preserved():
+        from click.utils import format_filename
+    
+        valid_with_ufffd = "valid_\ufffd_name.txt"
+>       result = format_filename(valid_with_ufffd, placeholder="?")
+E       TypeError: format_filename() got an unexpected keyword argument 'placeholder'
+
+/tests/test_feature.py:50: TypeError
+_______________________ test_normal_filenames_unchanged ________________________
+
+    def test_normal_filenames_unchanged():
+        from click.utils import format_filename
+    
+        normal = "normal_file_name.txt"
+>       assert format_filename(normal, placeholder="?") == normal
+E       TypeError: format_filename() got an unexpected keyword argument 'placeholder'
+
+/tests/test_feature.py:58: TypeError
+____________________ test_explicit_none_preserves_baseline _____________________
+
+    def test_explicit_none_preserves_baseline():
+        from click.utils import format_filename
+    
+        surrogate_str = "foo_\udcff_bar.txt"
+>       assert format_filename(surrogate_str, placeholder=None) == "foo_\ufffd_bar.txt"
+E       TypeError: format_filename() got an unexpected keyword argument 'placeholder'
+
+/tests/test_feature.py:65: TypeError
+---------------- generated xml file: /logs/verifier/feature.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_custom_filename_placeholder_bytes - Typ...
+FAILED ../tests/test_feature.py::test_custom_filename_placeholder_surrogate
+FAILED ../tests/test_feature.py::test_custom_filename_placeholder_empty - Typ...
+FAILED ../tests/test_feature.py::test_custom_filename_placeholder_pathlike - ...
+FAILED ../tests/test_feature.py::test_custom_filename_placeholder_shorten - T...
+FAILED ../tests/test_feature.py::test_valid_unicode_ufffd_preserved - TypeErr...
+FAILED ../tests/test_feature.py::test_normal_filenames_unchanged - TypeError:...
+FAILED ../tests/test_feature.py::test_explicit_none_preserves_baseline - Type...
+8 failed in 0.02s

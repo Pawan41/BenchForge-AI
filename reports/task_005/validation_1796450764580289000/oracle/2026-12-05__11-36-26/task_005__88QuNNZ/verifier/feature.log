@@ -1,0 +1,13 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+test_feature.py::test_isolated_filesystem_initial_files
+  /tests/test_feature.py:14: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(initial_files=initial_files) as fs_path:
+
+test_feature.py::test_isolated_filesystem_default_empty
+  /tests/test_feature.py:36: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem() as fs_path:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+---------------- generated xml file: /logs/verifier/feature.xml ----------------
+2 passed, 2 warnings in 0.01s

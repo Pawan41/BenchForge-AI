@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="9" time="0.038" timestamp="2026-12-05T14:14:47.778376+05:30" hostname="192.168.1.12"><testcase classname="test_feature" name="test_format_table_headers_and_divider" time="0.000" /><testcase classname="test_feature" name="test_format_table_no_headers" time="0.000" /><testcase classname="test_feature" name="test_format_table_ansi_awareness" time="0.000" /><testcase classname="test_feature" name="test_format_table_uneven_rows" time="0.000" /><testcase classname="test_feature" name="test_format_table_custom_spacing" time="0.000" /><testcase classname="test_feature" name="test_format_table_max_width" time="0.000"><failure message="AssertionError: assert 62 &lt;= 40&#10; +  where 62 = term_len('LongHeaderOne                   LongHeaderTwo                 ')">def test_format_table_max_width():
+        from click.formatting import format_table
+        headers = ["LongHeaderOne", "LongHeaderTwo"]
+        rows = [["A" * 30, "B" * 30]]
+        result = format_table(headers, rows, max_width=40)
+        lines = result.splitlines()
+    
+        for line in lines:
+&gt;           assert term_len(line) &lt;= 40
+E           AssertionError: assert 62 &lt;= 40
+E            +  where 62 = term_len('LongHeaderOne                   LongHeaderTwo                 ')
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-oyropqlm/test_feature.py:87: AssertionError</failure></testcase><testcase classname="test_feature" name="test_format_table_preserves_wrapped_content" time="0.000"><failure message="assert False&#10; +  where False = all(&lt;generator object test_format_table_preserves_wrapped_content.&lt;locals&gt;.&lt;genexpr&gt; at 0x101ea02b0&gt;)">def test_format_table_preserves_wrapped_content():
+        from click.formatting import format_table
+    
+        result = format_table(
+            None,
+            [["A" * 30, "B" * 30]],
+            max_width=40,
+        )
+    
+        assert result.count("A") == 30
+        assert result.count("B") == 30
+&gt;       assert all(term_len(line) &lt;= 40 for line in result.splitlines())
+E       assert False
+E        +  where False = all(&lt;generator object test_format_table_preserves_wrapped_content.&lt;locals&gt;.&lt;genexpr&gt; at 0x101ea02b0&gt;)
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-oyropqlm/test_feature.py:101: AssertionError</failure></testcase><testcase classname="test_feature" name="test_format_table_impossible_width" time="0.000"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">def test_format_table_impossible_width():
+        from click.formatting import format_table
+    
+&gt;       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-oyropqlm/test_feature.py:107: Failed</failure></testcase><testcase classname="test_feature" name="test_format_table_ansi_short_cell_padding" time="0.000" /></testsuite></testsuites>

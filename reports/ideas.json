@@ -1,0 +1,69 @@
+[
+  {
+    "title": "Regular Expression Parameter Type (`click.types.Regex`)",
+    "behavior": "Add a `Regex` parameter type to `click.types` that validates string inputs against a compiled regular expression pattern or pattern string. It validates CLI inputs against the pattern and returns the matched string (or raises `click.BadParameter` if invalid).",
+    "acceptance_criteria": [
+      "`click.types.Regex` accepts either a string pattern or a compiled `re.Pattern` object, along with optional regex flags and a `match_entire` boolean flag (defaulting to `True`).",
+      "Valid CLI inputs matching the regular expression return the matched string value to the command callback.",
+      "Inputs that fail the regex match raise `click.BadParameter` with an error message detailing the invalid value and expected pattern format.",
+      "The parameter type generates an informative metavar (e.g., matching the pattern or custom name) for help output.",
+      "When `match_entire=False`, partial matches via `re.search` are accepted; when `match_entire=True`, full matches via `re.fullmatch` are enforced."
+    ],
+    "source_files": [
+      "src/click/types.py"
+    ]
+  },
+  {
+    "title": "Tabular Output Formatter (`click.formatting.format_table`)",
+    "behavior": "Add a `format_table(headers, rows, col_spacing=2, max_width=None)` utility function to `src/click/formatting.py` for rendering aligned, plain-text tables in CLI output, measuring cell content width with ANSI escape awareness.",
+    "acceptance_criteria": [
+      "`format_table(headers, rows)` produces a multi-line formatted string where header and row cells are aligned into vertical columns separated by `col_spacing` spaces.",
+      "When `headers` is provided, a divider row containing repeated dashes matching each column's measured width is placed between headers and data rows.",
+      "Column widths are calculated based on visible characters, correctly handling ANSI color and style sequences without misaligning columns.",
+      "Uneven rows (rows with fewer cells than headers) are padded with empty strings without raising errors.",
+      "If `max_width` is specified, column widths adapt so the total table width does not exceed the limit."
+    ],
+    "source_files": [
+      "src/click/formatting.py"
+    ]
+  },
+  {
+    "title": "Terminal Cursor Visibility Context Manager (`click.termui.hidden_cursor`)",
+    "behavior": "Add a `hidden_cursor(file=None)` context manager to `src/click/termui.py` that hides the terminal cursor using ANSI escape sequences upon entering the context and guarantees cursor restoration upon exit.",
+    "acceptance_criteria": [
+      "Entering `with hidden_cursor(file=stream):` writes the ANSI hide-cursor code `\\033[?25l` to `stream` (defaulting to standard output) when connected to an interactive TTY.",
+      "Exiting the context writes the ANSI show-cursor code `\\033[?25h` and flushes the target stream.",
+      "The cursor is reliably restored even if an exception or `KeyboardInterrupt` occurs within the managed block.",
+      "If the output stream is not an interactive terminal (`isatty()` is `False`), no escape sequences are emitted."
+    ],
+    "source_files": [
+      "src/click/termui.py"
+    ]
+  },
+  {
+    "title": "Dry Run Command Decorator (`click.decorators.dry_run_option`)",
+    "behavior": "Add a `@dry_run_option(*param_decls, **attrs)` convenience decorator to `src/click/decorators.py` that attaches a standard `--dry-run` boolean flag option to Click commands.",
+    "acceptance_criteria": [
+      "Decorating a command with `@dry_run_option()` adds a `--dry-run` boolean flag option defaulting to `False`.",
+      "The decorated command callback receives a `dry_run: bool` keyword argument representing the flag's presence.",
+      "Custom parameter declarations passed to the decorator (e.g. `@dry_run_option('-n', '--dry-run')`) override the default flag declarations.",
+      "Custom kwargs passed to `dry_run_option` (such as custom `help` text) override default option attributes while maintaining boolean flag semantics (`is_flag=True`)."
+    ],
+    "source_files": [
+      "src/click/decorators.py"
+    ]
+  },
+  {
+    "title": "Pre-populated Files in `CliRunner.isolated_filesystem`",
+    "behavior": "Extend `CliRunner.isolated_filesystem` in `src/click/testing.py` to accept an optional `initial_files` mapping to pre-populate files and directory structures inside the isolated testing directory before yielding.",
+    "acceptance_criteria": [
+      "Passing `initial_files={'config.yaml': 'key: value'}` creates `config.yaml` with the given string content within the isolated directory prior to yielding.",
+      "Passing bytes values in `initial_files` creates files in binary write mode.",
+      "Nested file paths in the dictionary keys (e.g. `'nested/subdir/input.txt'`) automatically create required parent directories.",
+      "When `initial_files` is `None` or omitted, the behavior remains identical and backwards-compatible with existing empty isolated filesystems."
+    ],
+    "source_files": [
+      "src/click/testing.py"
+    ]
+  }
+]

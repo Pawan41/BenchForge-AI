@@ -1,0 +1,29 @@
+......                                                                   [100%]
+=============================== warnings summary ===============================
+test_feature.py::test_isolated_filesystem_initial_files
+  /tests/test_feature.py:16: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(initial_files=initial_files) as fs_path:
+
+test_feature.py::test_initial_files_empty_mapping
+  /tests/test_feature.py:39: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(initial_files={}) as fs_path:
+
+test_feature.py::test_initial_files_reject_parent_traversal
+  /tests/test_feature.py:47: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(
+
+test_feature.py::test_initial_files_reject_absolute_path
+  /tests/test_feature.py:62: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(
+
+test_feature.py::test_initial_files_cleanup_after_exit
+  /tests/test_feature.py:75: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(
+
+test_feature.py::test_initial_files_invalid_content
+  /tests/test_feature.py:88: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+---------------- generated xml file: /logs/verifier/feature.xml ----------------
+6 passed, 6 warnings in 0.01s

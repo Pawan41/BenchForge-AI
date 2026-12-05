@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__12-02-02",
+    "jobs_dir": "reports/debug_task_001/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "generated_tasks/task_001"
+        }
+    ]
+}

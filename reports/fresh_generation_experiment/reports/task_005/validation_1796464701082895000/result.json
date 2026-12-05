@@ -1,0 +1,44 @@
+{
+  "nop": {
+    "exit_code": 0,
+    "accepted": true,
+    "seconds": 13.89,
+    "regression_counts": {
+      "total": 2459,
+      "passed": 2434,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 25
+    },
+    "reward": 0.0,
+    "feature": {
+      "total": 5,
+      "passed": 0,
+      "failed": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    "regression_evidence": true
+  },
+  "oracle": {
+    "exit_code": 0,
+    "accepted": false,
+    "seconds": 14.13,
+    "regression_counts": {
+      "total": 2459,
+      "passed": 2434,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 25
+    },
+    "reward": 0.8,
+    "feature": {
+      "total": 5,
+      "passed": 4,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "regression_evidence": true
+  }
+}

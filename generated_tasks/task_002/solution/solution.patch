@@ -1,0 +1,94 @@
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..bf5eef3 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -28,6 +28,89 @@ def iter_rows(
+         yield row + ("",) * (col_count - len(row))
+ 
+ 
++
++def format_table(
++    headers: cabc.Sequence[str] | None,
++    rows: cabc.Iterable[cabc.Sequence[str]],
++    col_spacing: int = 2,
++    max_width: int | None = None,
++) -> str:
++    """Render an aligned table using visible character widths."""
++    if col_spacing < 0:
++        raise ValueError("col_spacing must be non-negative")
++
++    data = [tuple(str(cell) for cell in row) for row in rows]
++    header = tuple(map(str, headers)) if headers is not None else None
++    all_rows = ([header] if header is not None else []) + data
++
++    count = max((len(row) for row in all_rows), default=0)
++
++    if count == 0:
++        return ""
++
++    widths = [1] * count
++
++    for row in all_rows:
++        for i, cell in enumerate(row):
++            widths[i] = max(
++                widths[i],
++                max((term_len(line) for line in cell.splitlines()), default=0),
++            )
++
++    spacing = " " * col_spacing
++
++    if max_width is not None:
++        available = max_width - col_spacing * (count - 1)
++
++        if available < count:
++            raise ValueError("max_width is too small for the table")
++
++        while sum(widths) > available:
++            i = max(range(count), key=lambda j: widths[j])
++            widths[i] -= 1
++
++    def render(row):
++        cells = tuple(row) + ("",) * (count - len(row))
++        wrapped = []
++
++        for cell, width in zip(cells, widths):
++            parts = []
++
++            for line in cell.splitlines() or [""]:
++                if term_len(line) <= width:
++                    parts.append(line)
++                else:
++                    parts.extend(wrap_text(line, width=width).splitlines())
++
++            wrapped.append(parts or [""])
++
++        height = max(map(len, wrapped))
++        result = []
++
++        for line_index in range(height):
++            columns = []
++
++            for i, parts in enumerate(wrapped):
++                value = parts[line_index] if line_index < len(parts) else ""
++                padding = max(0, widths[i] - term_len(value))
++                columns.append(value + " " * padding)
++
++            result.append(spacing.join(columns))
++
++        return result
++
++    lines = []
++
++    if header is not None:
++        lines.extend(render(header))
++        lines.append(spacing.join("-" * width for width in widths))
++
++    for row in data:
++        lines.extend(render(row))
++
++    return "\n".join(lines)
++
++
+ def wrap_text(
+     text: str,
+     width: int = 78,

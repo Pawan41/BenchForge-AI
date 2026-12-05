@@ -1,0 +1,29 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_________________________ test_dry_run_option_default __________________________
+
+    def test_dry_run_option_default():
+>       from click.decorators import dry_run_option
+E       ImportError: cannot import name 'dry_run_option' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/test_feature.py:6: ImportError
+_______________________ test_dry_run_option_custom_decls _______________________
+
+    def test_dry_run_option_custom_decls():
+>       from click.decorators import dry_run_option
+E       ImportError: cannot import name 'dry_run_option' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/test_feature.py:23: ImportError
+______________________ test_dry_run_option_custom_kwargs _______________________
+
+    def test_dry_run_option_custom_kwargs():
+>       from click.decorators import dry_run_option
+E       ImportError: cannot import name 'dry_run_option' from 'click.decorators' (/app/src/click/decorators.py)
+
+/tests/test_feature.py:36: ImportError
+---------------- generated xml file: /logs/verifier/feature.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_dry_run_option_default - ImportError: c...
+FAILED ../tests/test_feature.py::test_dry_run_option_custom_decls - ImportErr...
+FAILED ../tests/test_feature.py::test_dry_run_option_custom_kwargs - ImportEr...
+3 failed in 0.02s

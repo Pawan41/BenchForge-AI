@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="9" time="0.038" timestamp="2026-12-05T14:14:47.534640+05:30" hostname="192.168.1.12"><testcase classname="test_feature" name="test_format_table_headers_and_divider" time="0.000" /><testcase classname="test_feature" name="test_format_table_no_headers" time="0.000" /><testcase classname="test_feature" name="test_format_table_ansi_awareness" time="0.000" /><testcase classname="test_feature" name="test_format_table_uneven_rows" time="0.000" /><testcase classname="test_feature" name="test_format_table_custom_spacing" time="0.000" /><testcase classname="test_feature" name="test_format_table_max_width" time="0.001" /><testcase classname="test_feature" name="test_format_table_preserves_wrapped_content" time="0.000" /><testcase classname="test_feature" name="test_format_table_impossible_width" time="0.000" /><testcase classname="test_feature" name="test_format_table_ansi_short_cell_padding" time="0.000"><failure message="AssertionError: assert 'Bob  User' == 'Bob    User '&#10;  &#10;  - Bob    User &#10;  ?    --      -&#10;  + Bob  User">def test_format_table_ansi_short_cell_padding():
+        from click.formatting import format_table
+    
+        styled_bob = style("Bob", fg="red", bold=True)
+        styled_user = style("User", fg="green")
+    
+        result = format_table(
+            ["Name", "Role"],
+            [
+                [styled_bob, styled_user],
+                ["Alice", "Admin"],
+            ],
+        )
+    
+        lines = result.splitlines()
+        plain_lines = [strip_ansi(line) for line in lines]
+    
+        assert plain_lines[0] == "Name   Role "
+        assert plain_lines[1] == "-----  -----"
+&gt;       assert plain_lines[2] == "Bob    User "
+E       AssertionError: assert 'Bob  User' == 'Bob    User '
+E         
+E         - Bob    User 
+E         ?    --      -
+E         + Bob  User
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-oyropqlm/test_feature.py:130: AssertionError</failure></testcase></testsuite></testsuites>

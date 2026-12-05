@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="8" time="0.039" timestamp="2026-12-05T14:12:48.772269+05:30" hostname="192.168.1.12"><testcase classname="test_feature" name="test_format_table_headers_and_divider" time="0.000"><failure message="AssertionError: assert 'Name  Role' == 'Name   Role '&#10;  &#10;  - Name   Role &#10;  ?       -    -&#10;  + Name  Role">def test_format_table_headers_and_divider():
+        from click.formatting import format_table
+        headers = ["Name", "Role"]
+        rows = [["Alice", "Admin"], ["Bob", "User"]]
+        result = format_table(headers, rows)
+        lines = result.splitlines()
+    
+        assert len(lines) == 4
+&gt;       assert lines[0] == "Name   Role "
+E       AssertionError: assert 'Name  Role' == 'Name   Role '
+E         
+E         - Name   Role 
+E         ?       -    -
+E         + Name  Role
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-iomvu_th/test_feature.py:14: AssertionError</failure></testcase><testcase classname="test_feature" name="test_format_table_no_headers" time="0.000"><failure message="AssertionError: assert 'Bob  User' == 'Bob    User '&#10;  &#10;  - Bob    User &#10;  ?    --      -&#10;  + Bob  User">def test_format_table_no_headers():
+        from click.formatting import format_table
+        rows = [["Alice", "Admin"], ["Bob", "User"]]
+        result = format_table(None, rows)
+        lines = result.splitlines()
+    
+        assert len(lines) == 2
+        assert lines[0] == "Alice  Admin"
+&gt;       assert lines[1] == "Bob    User "
+E       AssertionError: assert 'Bob  User' == 'Bob    User '
+E         
+E         - Bob    User 
+E         ?    --      -
+E         + Bob  User
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-iomvu_th/test_feature.py:28: AssertionError</failure></testcase><testcase classname="test_feature" name="test_format_table_ansi_awareness" time="0.000"><failure message="AssertionError: assert 'Name  Role' == 'Name   Role '&#10;  &#10;  - Name   Role &#10;  ?       -    -&#10;  + Name  Role">def test_format_table_ansi_awareness():
+        from click.formatting import format_table
+        styled_alice = style("Alice", fg="red", bold=True)
+        styled_admin = style("Admin", fg="green")
+        headers = ["Name", "Role"]
+        rows = [[styled_alice, styled_admin], ["Bob", "User"]]
+    
+        result = format_table(headers, rows)
+        plain_lines = [strip_ansi(line) for line in result.splitlines()]
+    
+        # Visible width should match plain alignment identically
+&gt;       assert plain_lines[0] == "Name   Role "
+E       AssertionError: assert 'Name  Role' == 'Name   Role '
+E         
+E         - Name   Role 
+E         ?       -    -
+E         + Name  Role
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-iomvu_th/test_feature.py:42: AssertionError</failure></testcase><testcase classname="test_feature" name="test_format_table_uneven_rows" time="0.000"><failure message="AssertionError: assert 'A    ' == 'A               '&#10;  &#10;  - A               &#10;  + A">def test_format_table_uneven_rows():
+        from click.formatting import format_table
+        headers = ["Col1", "Col2", "Col3"]
+        rows = [
+            ["A"],
+            ["B", "C"],
+            ["D", "E", "F"],
+        ]
+        result = format_table(headers, rows)
+        lines = result.splitlines()
+    
+        assert len(lines) == 5
+        assert lines[0] == "Col1  Col2  Col3"
+        assert lines[1] == "----  ----  ----"
+&gt;       assert lines[2] == "A" + " " * 15
+E       AssertionError: assert 'A    ' == 'A               '
+E         
+E         - A               
+E         + A
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-iomvu_th/test_feature.py:62: AssertionError</failure></testcase><testcase classname="test_feature" name="test_format_table_custom_spacing" time="0.000" /><testcase classname="test_feature" name="test_format_table_max_width" time="0.001" /><testcase classname="test_feature" name="test_format_table_preserves_wrapped_content" time="0.000" /><testcase classname="test_feature" name="test_format_table_impossible_width" time="0.000" /></testsuite></testsuites>

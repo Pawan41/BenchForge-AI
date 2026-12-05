@@ -1,0 +1,25 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_________________________ test_dry_run_option_default __________________________
+
+    def test_dry_run_option_default():
+        from click.decorators import dry_run_option
+        @click.command()
+        @dry_run_option()
+        def cli(dry_run: bool):
+            click.echo(f"dry_run={dry_run}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [])
+        assert result.exit_code == 0
+>       assert result.output.strip() == "dry_run=False"
+E       AssertionError: assert 'dry_run=True' == 'dry_run=False'
+E         
+E         - dry_run=False
+E         + dry_run=True
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-cmdrb_p_/test_feature.py:15: AssertionError
+- generated xml file: /Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/mutation/1796460167791939000/M010/feature.xml -
+=========================== short test summary info ============================
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-cmdrb_p_/test_feature.py::test_dry_run_option_default
+1 failed, 2 passed in 0.03s

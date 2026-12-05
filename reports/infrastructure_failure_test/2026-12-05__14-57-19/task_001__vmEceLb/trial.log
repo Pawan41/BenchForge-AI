@@ -1,0 +1,3 @@
+Skipping image OS validation for hb__95390ba0efe95223de651e38ed81992b: docker inspect returned 1
+Collecting main service artifacts
+Trial task_001__vmEceLb failed: No reward file found at reports/infrastructure_failure_test/2026-12-05__14-57-19/task_001__vmEceLb/verifier/reward.txt or reports/infrastructure_failure_test/2026-12-05__14-57-19/task_001__vmEceLb/verifier/reward.json

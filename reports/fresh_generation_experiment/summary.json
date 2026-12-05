@@ -1,0 +1,107 @@
+[
+  {
+    "task": "task_001",
+    "idea": {
+      "title": "Custom Filename Replacement Placeholder",
+      "behavior": "Add an optional placeholder: str | None = None parameter to click.utils.format_filename. Allow callers to customize the replacement text used for invalid filename bytes and surrogate escapes. None must preserve the exact existing behavior.",
+      "acceptance_criteria": [
+        "Invalid filename bytes support a custom '?' replacement.",
+        "Surrogate-escaped strings support custom replacement text.",
+        "Multi-character placeholders such as '<invalid>' work.",
+        "An empty placeholder removes invalid filename data.",
+        "Path-like inputs support custom placeholders.",
+        "Custom placeholders work with shorten=True.",
+        "Valid Unicode U+FFFD characters remain unchanged.",
+        "Normal filenames remain unchanged with custom placeholders.",
+        "Explicit placeholder=None preserves baseline behavior."
+      ],
+      "source_files": [
+        "src/click/utils.py"
+      ],
+      "novelty_reason": "The pinned source and runtime signature confirm that custom replacement text is not supported.",
+      "existing_behavior": "The pinned implementation decodes invalid bytes using errors='replace', producing U+FFFD. It has no placeholder parameter."
+    },
+    "generated": true,
+    "validated": false,
+    "generation_only": true
+  },
+  {
+    "task": "task_002",
+    "idea": {
+      "title": "Custom placeholder format string in ProgressBar",
+      "behavior": "Add a `counter_format` parameter to `ProgressBar` (and forwarded from `click.progressbar`) accepting a format string (defaulting to `'{pos}/{length}'`) to customize how the current step and total count are displayed in `format_pos()`.",
+      "acceptance_criteria": [
+        "Calling `progressbar(iterable, counter_format='[{pos} of {length}]')` formats the item position using the specified format string.",
+        "When length is unknown or not provided, `{length}` in `counter_format` or fallback displays `'?'` or remains handled safely without raising `KeyError`.",
+        "The default `counter_format` preserves the existing `f'{pos}/{length}'` output formatting.",
+        "`ProgressBar.format_pos()` uses `self.counter_format` when rendering."
+      ],
+      "source_files": [
+        "src/click/_termui_impl.py",
+        "src/click/termui.py"
+      ]
+    },
+    "generated": true,
+    "validated": false,
+    "generation_only": true
+  },
+  {
+    "task": "task_003",
+    "idea": {
+      "title": "Case-sensitive option parsing flag",
+      "behavior": "Add a `case_sensitive` parameter to `_OptionParser` and `Option` (defaulting to `True`) which, when set to `False` on an option, allows matching flags case-insensitively (e.g. `--output` matches `--OUTPUT` or `--Output`).",
+      "acceptance_criteria": [
+        "`Option(['--format'], case_sensitive=False)` matches CLI tokens `--format`, `--FORMAT`, and `--Format`.",
+        "When an option has `case_sensitive=True` (default), flags only match their exact case as defined.",
+        "Option lookup in `_OptionParser._match_long_opt` checks lowercased versions against registered case-insensitive options when an exact match is not found.",
+        "Error reporting still references the canonical flag declaration."
+      ],
+      "source_files": [
+        "src/click/core.py",
+        "src/click/parser.py"
+      ]
+    },
+    "generated": true,
+    "validated": false,
+    "generation_only": true
+  },
+  {
+    "task": "task_004",
+    "idea": {
+      "title": "Allow hidden commands in CommandCollection",
+      "behavior": "Add a `hidden` boolean parameter to `CommandCollection` (defaulting to `False`) and respect hidden status in parent command listing and shell completions.",
+      "acceptance_criteria": [
+        "`CommandCollection(sources=[...], hidden=True)` returns `True` for `cmd.hidden` and is omitted from `parent_group.format_commands` output.",
+        "`CommandCollection.list_commands(ctx)` continues to list commands from its sources, but the collection itself respects `hidden` in help formatting when attached to a parent group.",
+        "`to_info_dict()` on `CommandCollection` includes `'hidden': self.hidden`.",
+        "Default value `hidden=False` preserves existing visibility."
+      ],
+      "source_files": [
+        "src/click/core.py"
+      ]
+    },
+    "generated": true,
+    "validated": false,
+    "generation_only": true
+  },
+  {
+    "task": "task_005",
+    "idea": {
+      "title": "HelpFormatter custom definition list separator width",
+      "behavior": "Add a `col_spacing` parameter to `HelpFormatter` (and pass it via `Context.make_formatter`) that configures the number of spaces between term columns and description columns in definition lists (currently hardcoded to 2).",
+      "acceptance_criteria": [
+        "`HelpFormatter(col_spacing=4)` spaces definition list items by 4 spaces instead of the hardcoded 2 spaces in `write_dl`.",
+        "`Context` accepts `formatter_col_spacing: int = 2` in `__init__` and passes it to `HelpFormatter` in `Context.make_formatter()`.",
+        "If not specified, `col_spacing` defaults to `2`, preserving the exact existing layout and spacing in help output.",
+        "`measure_table` and row wrapping inside `write_dl` take `col_spacing` into account when computing line widths."
+      ],
+      "source_files": [
+        "src/click/formatting.py",
+        "src/click/core.py"
+      ]
+    },
+    "generated": true,
+    "validated": false,
+    "generation_only": true
+  }
+]

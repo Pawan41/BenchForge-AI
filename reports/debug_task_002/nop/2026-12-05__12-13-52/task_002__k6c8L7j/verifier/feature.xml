@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="8" time="0.031" timestamp="2026-12-05T06:44:03.428709+00:00" hostname="96cf7e769293"><testcase classname="test_feature" name="test_format_table_headers_and_divider" time="0.000"><failure message="ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)">def test_format_table_headers_and_divider():
+&gt;       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:7: ImportError</failure></testcase><testcase classname="test_feature" name="test_format_table_no_headers" time="0.000"><failure message="ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)">def test_format_table_no_headers():
+&gt;       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:21: ImportError</failure></testcase><testcase classname="test_feature" name="test_format_table_ansi_awareness" time="0.000"><failure message="ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)">def test_format_table_ansi_awareness():
+&gt;       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:32: ImportError</failure></testcase><testcase classname="test_feature" name="test_format_table_uneven_rows" time="0.000"><failure message="ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)">def test_format_table_uneven_rows():
+&gt;       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:49: ImportError</failure></testcase><testcase classname="test_feature" name="test_format_table_custom_spacing" time="0.000"><failure message="ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)">def test_format_table_custom_spacing():
+&gt;       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:68: ImportError</failure></testcase><testcase classname="test_feature" name="test_format_table_max_width" time="0.000"><failure message="ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)">def test_format_table_max_width():
+&gt;       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:80: ImportError</failure></testcase><testcase classname="test_feature" name="test_format_table_preserves_wrapped_content" time="0.000"><failure message="ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)">def test_format_table_preserves_wrapped_content():
+&gt;       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:91: ImportError</failure></testcase><testcase classname="test_feature" name="test_format_table_impossible_width" time="0.000"><failure message="ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)">def test_format_table_impossible_width():
+&gt;       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:105: ImportError</failure></testcase></testsuite></testsuites>

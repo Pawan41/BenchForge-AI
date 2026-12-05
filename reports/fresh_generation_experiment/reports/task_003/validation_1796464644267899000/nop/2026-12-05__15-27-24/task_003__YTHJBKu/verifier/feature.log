@@ -1,0 +1,153 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_________________________ test_option_case_insensitive _________________________
+
+    def test_option_case_insensitive():
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+>       @click.option("--format", case_sensitive=False)
+
+/tests/test_feature.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffffaa8094f0>
+param_decls = ('--format',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'case_sensitive': False}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'case_sensitive'
+
+src/click/core.py:3004: TypeError
+______________________ test_option_case_sensitive_default ______________________
+
+    def test_option_case_sensitive_default():
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        @click.option("--format")
+        def cli(format):
+            click.echo(f"format:{format}")
+    
+        runner = CliRunner()
+        res1 = runner.invoke(cli, ["--format", "json"])
+        assert res1.exit_code == 0
+        assert res1.output.strip() == "format:json"
+    
+        res2 = runner.invoke(cli, ["--FORMAT", "json"])
+        assert res2.exit_code != 0
+>       assert "No such option: --FORMAT" in res2.output
+E       assert 'No such option: --FORMAT' in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such option '--FORMAT'.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such option '--FORMAT'.\n" = <Result SystemExit(2)>.output
+
+/tests/test_feature.py:43: AssertionError
+____________ test_case_insensitive_error_references_canonical_flag _____________
+
+    def test_case_insensitive_error_references_canonical_flag():
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+>       @click.option("--output", case_sensitive=False)
+
+/tests/test_feature.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0xffffaa80aae0>
+param_decls = ('--output',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'case_sensitive': False}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'case_sensitive'
+
+src/click/core.py:3004: TypeError
+____________________ test_option_parser_case_sensitive_flag ____________________
+
+    def test_option_parser_case_sensitive_flag():
+        from click.parser import _OptionParser
+    
+        parser = _OptionParser()
+>       assert hasattr(parser, "case_sensitive")
+E       AssertionError: assert False
+E        +  where False = hasattr(<click.parser._OptionParser object at 0xffffaa80b740>, 'case_sensitive')
+
+/tests/test_feature.py:66: AssertionError
+---------------- generated xml file: /logs/verifier/feature.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_option_case_insensitive - TypeError: Pa...
+FAILED ../tests/test_feature.py::test_option_case_sensitive_default - assert ...
+FAILED ../tests/test_feature.py::test_case_insensitive_error_references_canonical_flag
+FAILED ../tests/test_feature.py::test_option_parser_case_sensitive_flag - Ass...
+4 failed in 0.05s

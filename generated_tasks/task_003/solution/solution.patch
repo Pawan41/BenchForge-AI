@@ -1,0 +1,45 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..ab129c8 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -9,6 +9,7 @@ import re
+ import sys
+ import typing as t
+ from contextlib import AbstractContextManager
++from contextlib import contextmanager
+ from contextlib import redirect_stdout
+ from gettext import gettext as _
+ 
+@@ -990,6 +991,32 @@ def raw_terminal() -> AbstractContextManager[int]:
+     return f()
+ 
+ 
++@contextmanager
++def hidden_cursor(file: t.TextIO | None = None) -> cabc.Iterator[None]:
++    """Context manager that hides the terminal cursor while active and restores
++    it upon exiting, even if an exception occurs.
++
++    If the stream is not an interactive terminal (``isatty()`` is ``False``),
++    no escape sequences are emitted.
++
++    :param file: The stream to control the cursor on. Defaults to standard output.
++    """
++    if file is None:
++        file = sys.stdout
++
++    if not isatty(file):
++        yield
++        return
++
++    file.write("\033[?25l")
++    file.flush()
++    try:
++        yield
++    finally:
++        file.write("\033[?25h")
++        file.flush()
++
++
+ def pause(info: str | None = None, err: bool = False) -> None:
+     """This command stops execution and waits for the user to press any
+     key to continue.  This is similar to the Windows batch "pause"

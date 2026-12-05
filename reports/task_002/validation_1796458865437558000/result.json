@@ -1,0 +1,20 @@
+{
+  "nop": {
+    "reward_files": [
+      0.0
+    ],
+    "exit_code": 0,
+    "regression_evidence": true,
+    "feature_evidence": true,
+    "accepted": true
+  },
+  "oracle": {
+    "reward_files": [
+      1.0
+    ],
+    "exit_code": 0,
+    "regression_evidence": true,
+    "feature_evidence": true,
+    "accepted": true
+  }
+}

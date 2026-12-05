@@ -1,0 +1,16 @@
+{
+  "title": "Custom placeholder format string in format_filename",
+  "behavior": "Add a `placeholder` string parameter (defaulting to `''`) to `click.utils.format_filename` so callers can specify a custom replacement character or text sequence when surrogate escapes or invalid bytes in filename representations are replaced.",
+  "acceptance_criteria": [
+    "Calling `click.utils.format_filename(filename, placeholder='?')` replaces surrogate escapes and invalid bytes with '?' instead of ''.",
+    "Calling `click.utils.format_filename(filename, placeholder='<unprintable>')` replaces surrogate escapes and invalid bytes with '<unprintable>'.",
+    "Calling `click.utils.format_filename(filename)` without specifying `placeholder` defaults to `placeholder=''` and preserves existing behavior.",
+    "`placeholder` works whether `filename` is provided as `str`, `bytes`, or an `os.PathLike` instance.",
+    "`shorten=True` can be combined with custom `placeholder` values."
+  ],
+  "source_files": [
+    "src/click/utils.py"
+  ],
+  "novelty_reason": "`format_filename` currently hardcodes the unicode replacement character `''` directly into the `.decode(..., 'replace')` call. In many CLI applications, logging frameworks, or environments where the unicode replacement character displays as a broken glyph box or is filtered out, developers want to represent invalid bytes explicitly (e.g. `?` or `\\udc...` or `<invalid>`). Because `''` is hardcoded, there is no way to alter the replacement without re-implementing `format_filename` from scratch.",
+  "existing_behavior": "`format_filename(filename, shorten=False)` takes `filename` and boolean `shorten`. If `filename` contains bytes or surrogate-escaped characters, it decodes/encodes them using `errors='replace'`, which always substitutes any non-decodable byte or surrogate character with Python's fixed replacement character `''` (U+FFFD)."
+}

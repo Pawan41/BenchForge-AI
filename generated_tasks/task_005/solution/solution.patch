@@ -1,0 +1,57 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..5541bac 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -739,7 +739,9 @@ class CliRunner:
+ 
+     @contextlib.contextmanager
+     def isolated_filesystem(
+-        self, temp_dir: str | os.PathLike[str] | None = None
++        self,
++        temp_dir: str | os.PathLike[str] | None = None,
++        initial_files: cabc.Mapping[str | os.PathLike[str], str | bytes] | None = None,
+     ) -> cabc.Generator[str]:
+         """A context manager that creates a temporary directory and
+         changes the current working directory to it. This isolates tests
+@@ -780,7 +782,40 @@ class CliRunner:
+ 
+         cwd = os.getcwd()
+         dt = tempfile.mkdtemp(dir=temp_dir)
+-        os.chdir(dt)
++
++        try:
++            if initial_files:
++                from pathlib import Path
++
++                root = Path(dt).resolve()
++
++                for name, content in initial_files.items():
++                    relative = Path(name)
++
++                    if relative.is_absolute() or ".." in relative.parts:
++                        raise ValueError("initial_files paths must remain relative")
++
++                    destination = (root / relative).resolve()
++
++                    if destination == root or not destination.is_relative_to(root):
++                        raise ValueError("initial_files path escapes temporary directory")
++
++                    destination.parent.mkdir(parents=True, exist_ok=True)
++
++                    if isinstance(content, bytes):
++                        destination.write_bytes(content)
++                    elif isinstance(content, str):
++                        destination.write_text(content, encoding=self.charset)
++                    else:
++                        raise TypeError("initial_files values must be str or bytes")
++
++            os.chdir(dt)
++
++        except BaseException:
++            import shutil
++
++            shutil.rmtree(dt, ignore_errors=True)
++            raise
+ 
+         try:
+             yield dt

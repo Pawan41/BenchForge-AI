@@ -1,0 +1,41 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+____________________ test_isolated_filesystem_initial_files ____________________
+
+    def test_isolated_filesystem_initial_files():
+        runner = click.testing.CliRunner()
+    
+        initial_files = {
+            "config.yaml": "key: value",
+            "binary.bin": b"\x00\x01\x02\xff",
+            "nested/subdir/input.txt": "nested content",
+        }
+    
+>       with runner.isolated_filesystem(initial_files=initial_files) as fs_path:
+
+/tests/test_feature.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0xffff85b1e360>
+func = <function CliRunner.isolated_filesystem at 0xffff85871b20>
+args = (<click.testing.CliRunner object at 0xffff85b1cfb0>,)
+kwds = {'initial_files': {'binary.bin': b'\x00\x01\x02\xff', 'config.yaml': 'key: value', 'nested/subdir/input.txt': 'nested content'}}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+E       TypeError: CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+=============================== warnings summary ===============================
+test_feature.py::test_isolated_filesystem_default_empty
+  /tests/test_feature.py:36: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem() as fs_path:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+---------------- generated xml file: /logs/verifier/feature.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_isolated_filesystem_initial_files - Typ...
+1 failed, 1 passed, 1 warning in 0.02s

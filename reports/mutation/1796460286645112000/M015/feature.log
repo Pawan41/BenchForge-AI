@@ -1,0 +1,76 @@
+..F..F                                                                   [100%]
+=================================== FAILURES ===================================
+__________________ test_initial_files_reject_parent_traversal __________________
+
+tmp_path = PosixPath('/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/pytest-of-pawankumar/pytest-16/test_initial_files_reject_pare0')
+
+    def test_initial_files_reject_parent_traversal(tmp_path):
+        runner = click.testing.CliRunner()
+    
+        with pytest.raises(ValueError):
+            with runner.isolated_filesystem(
+                temp_dir=tmp_path,
+                initial_files={"../escaped.txt": "unsafe"},
+            ):
+                pass
+    
+        assert not (tmp_path / "escaped.txt").exists()
+>       assert list(tmp_path.iterdir()) == []
+E       AssertionError: assert [PosixPath('/...tmps3khlxe4')] == []
+E         
+E         Left contains one more item: PosixPath('/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/pytest-of-pawankumar/pytest-16/test_initial_files_reject_pare0/tmps3khlxe4')
+E         Use -v to get more diff
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:54: AssertionError
+______________________ test_initial_files_invalid_content ______________________
+
+tmp_path = PosixPath('/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/pytest-of-pawankumar/pytest-16/test_initial_files_invalid_con0')
+
+    def test_initial_files_invalid_content(tmp_path):
+        runner = click.testing.CliRunner()
+    
+        with pytest.raises(TypeError, match="initial_files values must be str or bytes"):
+            with runner.isolated_filesystem(
+                temp_dir=tmp_path,
+                initial_files={"invalid.txt": 123},
+            ):
+                pass
+    
+>       assert list(tmp_path.iterdir()) == []
+E       AssertionError: assert [PosixPath('/...tmp37ih9rdb')] == []
+E         
+E         Left contains one more item: PosixPath('/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/pytest-of-pawankumar/pytest-16/test_initial_files_invalid_con0/tmp37ih9rdb')
+E         Use -v to get more diff
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:94: AssertionError
+=============================== warnings summary ===============================
+test_feature.py::test_isolated_filesystem_initial_files
+  /var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:16: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(initial_files=initial_files) as fs_path:
+
+test_feature.py::test_initial_files_empty_mapping
+  /var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:39: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(initial_files={}) as fs_path:
+
+test_feature.py::test_initial_files_reject_parent_traversal
+  /var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:47: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(
+
+test_feature.py::test_initial_files_reject_absolute_path
+  /var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:62: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(
+
+test_feature.py::test_initial_files_cleanup_after_exit
+  /var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:75: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(
+
+test_feature.py::test_initial_files_invalid_content
+  /var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:88: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/mutation/1796460286645112000/M015/feature.xml -
+=========================== short test summary info ============================
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py::test_initial_files_reject_parent_traversal
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py::test_initial_files_invalid_content
+2 failed, 4 passed, 6 warnings in 0.04s

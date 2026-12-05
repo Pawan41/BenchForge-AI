@@ -1,0 +1,6 @@
+Agent 'nop' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__95390ba0efe95223de651e38ed81992b: docker inspect returned 1
+Collecting main service artifacts
+Trial task_001__vmEceLb failed: No reward file found at reports/infrastructure_failure_test/2026-12-05__14-57-19/task_001__vmEceLb/verifier/reward.txt or reports/infrastructure_failure_test/2026-12-05__14-57-19/task_001__vmEceLb/verifier/reward.json
+Exception RewardFileNotFoundError is in exclude_exceptions, not retrying
+Not retrying trial because the exception is not in include_exceptions or the maximum number of retries has been reached

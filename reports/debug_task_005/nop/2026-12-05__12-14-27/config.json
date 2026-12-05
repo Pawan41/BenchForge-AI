@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "reports/debug_task_005/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "generated_tasks/task_005"
+        }
+    ]
+}

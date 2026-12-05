@@ -1,0 +1,5 @@
+[
+  "test_feature.py::test_dry_run_option_default",
+  "test_feature.py::test_dry_run_option_custom_decls",
+  "test_feature.py::test_dry_run_option_custom_kwargs"
+]

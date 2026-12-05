@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="0.041" timestamp="2026-12-05T08:18:42.985293+00:00" hostname="b0c8b0a0a49e"><testcase classname="test_feature" name="test_isolated_filesystem_initial_files" time="0.000"><failure message="TypeError: CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'">def test_isolated_filesystem_initial_files():
+        runner = click.testing.CliRunner()
+    
+        initial_files = {
+            "config.yaml": "key: value",
+            "binary.bin": b"\x00\x01\x02\xff",
+            "nested/subdir/input.txt": "nested content",
+        }
+    
+&gt;       with runner.isolated_filesystem(initial_files=initial_files) as fs_path:
+
+/tests/test_feature.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;contextlib._GeneratorContextManager object at 0xffffb1d1fe60&gt;
+func = &lt;function CliRunner.isolated_filesystem at 0xffffb09256c0&gt;
+args = (&lt;click.testing.CliRunner object at 0xffffb091d790&gt;,)
+kwds = {'initial_files': {'binary.bin': b'\x00\x01\x02\xff', 'config.yaml': 'key: value', 'nested/subdir/input.txt': 'nested content'}}
+
+    def __init__(self, func, args, kwds):
+&gt;       self.gen = func(*args, **kwds)
+E       TypeError: CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError</failure></testcase><testcase classname="test_feature" name="test_initial_files_empty_mapping" time="0.000"><failure message="TypeError: CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'">def test_initial_files_empty_mapping():
+        runner = click.testing.CliRunner()
+    
+&gt;       with runner.isolated_filesystem(initial_files={}) as fs_path:
+
+/tests/test_feature.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;contextlib._GeneratorContextManager object at 0xffffb091e960&gt;
+func = &lt;function CliRunner.isolated_filesystem at 0xffffb09256c0&gt;
+args = (&lt;click.testing.CliRunner object at 0xffffb091e9c0&gt;,)
+kwds = {'initial_files': {}}
+
+    def __init__(self, func, args, kwds):
+&gt;       self.gen = func(*args, **kwds)
+E       TypeError: CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError</failure></testcase><testcase classname="test_feature" name="test_initial_files_reject_parent_traversal" time="0.001"><failure message="TypeError: CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_initial_files_reject_pare0')
+
+    def test_initial_files_reject_parent_traversal(tmp_path):
+        runner = click.testing.CliRunner()
+    
+        with pytest.raises(ValueError):
+&gt;           with runner.isolated_filesystem(
+                temp_dir=tmp_path,
+                initial_files={"../escaped.txt": "unsafe"},
+            ):
+
+/tests/test_feature.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;contextlib._GeneratorContextManager object at 0xffffb0984e30&gt;
+func = &lt;function CliRunner.isolated_filesystem at 0xffffb09256c0&gt;
+args = (&lt;click.testing.CliRunner object at 0xffffb091e570&gt;,)
+kwds = {'initial_files': {'../escaped.txt': 'unsafe'}, 'temp_dir': PosixPath('/tmp/pytest-of-root/pytest-1/test_initial_files_reject_pare0')}
+
+    def __init__(self, func, args, kwds):
+&gt;       self.gen = func(*args, **kwds)
+E       TypeError: CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError</failure></testcase><testcase classname="test_feature" name="test_initial_files_reject_absolute_path" time="0.000"><failure message="TypeError: CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_initial_files_reject_abso0')
+
+    def test_initial_files_reject_absolute_path(tmp_path):
+        runner = click.testing.CliRunner()
+        destination = tmp_path / "outside.txt"
+    
+        with pytest.raises(ValueError):
+&gt;           with runner.isolated_filesystem(
+                temp_dir=tmp_path,
+                initial_files={str(destination): "unsafe"},
+            ):
+
+/tests/test_feature.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;contextlib._GeneratorContextManager object at 0xffffb09856d0&gt;
+func = &lt;function CliRunner.isolated_filesystem at 0xffffb09256c0&gt;
+args = (&lt;click.testing.CliRunner object at 0xffffb0985550&gt;,)
+kwds = {'initial_files': {'/tmp/pytest-of-root/pytest-1/test_initial_files_reject_abso0/outside.txt': 'unsafe'}, 'temp_dir': PosixPath('/tmp/pytest-of-root/pytest-1/test_initial_files_reject_abso0')}
+
+    def __init__(self, func, args, kwds):
+&gt;       self.gen = func(*args, **kwds)
+E       TypeError: CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError</failure></testcase><testcase classname="test_feature" name="test_initial_files_cleanup_after_exit" time="0.000"><failure message="TypeError: CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'">def test_initial_files_cleanup_after_exit():
+        runner = click.testing.CliRunner()
+        cwd = os.getcwd()
+    
+&gt;       with runner.isolated_filesystem(
+            initial_files={"hello.txt": "hello"}
+        ) as fs_path:
+
+/tests/test_feature.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;contextlib._GeneratorContextManager object at 0xffffb0986b70&gt;
+func = &lt;function CliRunner.isolated_filesystem at 0xffffb09256c0&gt;
+args = (&lt;click.testing.CliRunner object at 0xffffb0985f40&gt;,)
+kwds = {'initial_files': {'hello.txt': 'hello'}}
+
+    def __init__(self, func, args, kwds):
+&gt;       self.gen = func(*args, **kwds)
+E       TypeError: CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError</failure></testcase><testcase classname="test_feature" name="test_initial_files_invalid_content" time="0.000"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'initial_files values must be str or bytes'&#10; Input: &quot;CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'&quot;">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_initial_files_invalid_con0')
+
+    def test_initial_files_invalid_content(tmp_path):
+        runner = click.testing.CliRunner()
+    
+        with pytest.raises(TypeError, match="initial_files values must be str or bytes"):
+&gt;           with runner.isolated_filesystem(
+                temp_dir=tmp_path,
+                initial_files={"invalid.txt": 123},
+            ):
+
+/tests/test_feature.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;contextlib._GeneratorContextManager object at 0xffffb091f980&gt;
+func = &lt;function CliRunner.isolated_filesystem at 0xffffb09256c0&gt;
+args = (&lt;click.testing.CliRunner object at 0xffffb091e3f0&gt;,)
+kwds = {'initial_files': {'invalid.txt': 123}, 'temp_dir': PosixPath('/tmp/pytest-of-root/pytest-1/test_initial_files_invalid_con0')}
+
+    def __init__(self, func, args, kwds):
+&gt;       self.gen = func(*args, **kwds)
+E       TypeError: CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_initial_files_invalid_con0')
+
+    def test_initial_files_invalid_content(tmp_path):
+        runner = click.testing.CliRunner()
+    
+&gt;       with pytest.raises(TypeError, match="initial_files values must be str or bytes"):
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'initial_files values must be str or bytes'
+E        Input: "CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'"
+
+/tests/test_feature.py:87: AssertionError</failure></testcase></testsuite></testsuites>

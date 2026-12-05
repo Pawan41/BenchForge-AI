@@ -1,0 +1,120 @@
+{
+    "id": "3f180207-097b-481a-9e3b-9fe63816b813",
+    "task_name": "task_001",
+    "trial_name": "task_001__Vex3fS7",
+    "trial_uri": "file:///Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/compliance_task_001/nop/2026-12-05__14-48-34/task_001__Vex3fS7",
+    "task_id": {
+        "path": "generated_tasks/task_001"
+    },
+    "source": null,
+    "task_checksum": "fc35468327d100d6d73ad2f1d0899bd1ad8a0d5763fe70776fe753dd13d34f6c",
+    "config": {
+        "task": {
+            "path": "generated_tasks/task_001",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task_001__Vex3fS7",
+        "trials_dir": "reports/compliance_task_001/nop/2026-12-05__14-48-34",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "c18e8c54-e488-4561-bbb1-b824daac017d",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-05T09:18:35.632359Z",
+    "finished_at": "2026-12-05T09:18:45.780991Z",
+    "environment_setup": {
+        "started_at": "2026-12-05T09:18:35.663978Z",
+        "finished_at": "2026-12-05T09:18:41.208359Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-05T09:18:41.208470Z",
+        "finished_at": "2026-12-05T09:18:41.208545Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-05T09:18:41.208668Z",
+        "finished_at": "2026-12-05T09:18:41.209555Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-05T09:18:41.432371Z",
+        "finished_at": "2026-12-05T09:18:44.356558Z"
+    },
+    "step_results": null
+}

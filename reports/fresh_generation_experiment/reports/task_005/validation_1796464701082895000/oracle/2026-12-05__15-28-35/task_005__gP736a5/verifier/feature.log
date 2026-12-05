@@ -1,0 +1,25 @@
+..F..                                                                    [100%]
+=================================== FAILURES ===================================
+______________ test_context_command_help_with_custom_col_spacing _______________
+
+    def test_context_command_help_with_custom_col_spacing():
+        import click
+        from click.testing import CliRunner
+    
+        @click.command(context_settings={"formatter_col_spacing": 6})
+        @click.option("--opt", help="Help text for opt")
+        def cli(opt):
+            pass
+    
+        runner = CliRunner()
+        res = runner.invoke(cli, ["--help"])
+        assert res.exit_code == 0
+>       assert "--opt      Help text for opt" in res.output
+E       AssertionError: assert '--opt      Help text for opt' in 'Usage: cli [OPTIONS]\n\nOptions:\n  --opt TEXT      Help text for opt\n  --help          Show this message and exit.\n'
+E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --opt TEXT      Help text for opt\n  --help          Show this message and exit.\n' = <Result okay>.output
+
+/tests/test_feature.py:45: AssertionError
+---------------- generated xml file: /logs/verifier/feature.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_context_command_help_with_custom_col_spacing
+1 failed, 4 passed in 0.01s

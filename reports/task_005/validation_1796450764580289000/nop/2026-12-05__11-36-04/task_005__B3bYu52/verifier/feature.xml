@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.017" timestamp="2026-12-05T06:06:17.730161+00:00" hostname="e198fc49146c"><testcase classname="test_feature" name="test_isolated_filesystem_initial_files" time="0.000"><failure message="TypeError: CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'">def test_isolated_filesystem_initial_files():
+        runner = click.testing.CliRunner()
+    
+        initial_files = {
+            "config.yaml": "key: value",
+            "binary.bin": b"\x00\x01\x02\xff",
+            "nested/subdir/input.txt": "nested content",
+        }
+    
+&gt;       with runner.isolated_filesystem(initial_files=initial_files) as fs_path:
+
+/tests/test_feature.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;contextlib._GeneratorContextManager object at 0xffff85b1e360&gt;
+func = &lt;function CliRunner.isolated_filesystem at 0xffff85871b20&gt;
+args = (&lt;click.testing.CliRunner object at 0xffff85b1cfb0&gt;,)
+kwds = {'initial_files': {'binary.bin': b'\x00\x01\x02\xff', 'config.yaml': 'key: value', 'nested/subdir/input.txt': 'nested content'}}
+
+    def __init__(self, func, args, kwds):
+&gt;       self.gen = func(*args, **kwds)
+E       TypeError: CliRunner.isolated_filesystem() got an unexpected keyword argument 'initial_files'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError</failure></testcase><testcase classname="test_feature" name="test_isolated_filesystem_default_empty" time="0.000" /></testsuite></testsuites>

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "generated_tasks/task_005"
+    },
+    "trial_name": "task_005__DSgrLum",
+    "trials_dir": "reports/final_task_005/oracle/2026-12-05__13-48-50",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "73c25ab0-80d9-47f1-96ed-c93eee507d22"
+}

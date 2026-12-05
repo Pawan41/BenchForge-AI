@@ -1,0 +1,25 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:07 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 7s
+Results written to 
+/Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/task_004/validation_1796460620001064000/nop/2
+026-12-05__14-20-20/result.json
+Inspect results by running `harbor view 
+/Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/task_004/validation_1796460620001064000/nop`
+Share results by running `harbor upload 
+/Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/task_004/validation_1796460620001064000/nop/2
+026-12-05__14-20-20`
+

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "generated_tasks/task_001"
+    },
+    "trial_name": "task_001__KdSgBMk",
+    "trials_dir": "reports/compliance_task_001/oracle/2026-12-05__14-48-57",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3f94931d-8424-425a-98f8-3bb7a39557f1"
+}

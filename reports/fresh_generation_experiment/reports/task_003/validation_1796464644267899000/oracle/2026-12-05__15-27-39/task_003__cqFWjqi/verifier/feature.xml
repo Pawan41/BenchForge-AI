@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="4" time="0.016" timestamp="2026-12-05T09:57:44.765492+00:00" hostname="5edeea15ffba"><testcase classname="test_feature" name="test_option_case_insensitive" time="0.003" /><testcase classname="test_feature" name="test_option_case_sensitive_default" time="0.000"><failure message="assert 'No such option: --FORMAT' in &quot;Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such option '--FORMAT'.\n&quot;&#10; +  where &quot;Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such option '--FORMAT'.\n&quot; = &lt;Result SystemExit(2)&gt;.output">def test_option_case_sensitive_default():
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        @click.option("--format")
+        def cli(format):
+            click.echo(f"format:{format}")
+    
+        runner = CliRunner()
+        res1 = runner.invoke(cli, ["--format", "json"])
+        assert res1.exit_code == 0
+        assert res1.output.strip() == "format:json"
+    
+        res2 = runner.invoke(cli, ["--FORMAT", "json"])
+        assert res2.exit_code != 0
+&gt;       assert "No such option: --FORMAT" in res2.output
+E       assert 'No such option: --FORMAT' in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such option '--FORMAT'.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such option '--FORMAT'.\n" = &lt;Result SystemExit(2)&gt;.output
+
+/tests/test_feature.py:43: AssertionError</failure></testcase><testcase classname="test_feature" name="test_case_insensitive_error_references_canonical_flag" time="0.000" /><testcase classname="test_feature" name="test_option_parser_case_sensitive_flag" time="0.000" /></testsuite></testsuites>

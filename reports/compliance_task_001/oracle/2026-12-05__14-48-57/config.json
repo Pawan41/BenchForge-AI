@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__14-48-57",
+    "jobs_dir": "reports/compliance_task_001/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "generated_tasks/task_001"
+        }
+    ]
+}

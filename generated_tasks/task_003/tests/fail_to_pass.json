@@ -1,0 +1,7 @@
+[
+  "test_feature.py::test_hidden_cursor_interactive",
+  "test_feature.py::test_hidden_cursor_default_stream",
+  "test_feature.py::test_hidden_cursor_non_interactive",
+  "test_feature.py::test_hidden_cursor_restores_on_exception",
+  "test_feature.py::test_hidden_cursor_restores_on_keyboard_interrupt"
+]

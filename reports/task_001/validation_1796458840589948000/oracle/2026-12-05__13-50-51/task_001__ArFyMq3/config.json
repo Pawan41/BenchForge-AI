@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/generated_tasks/task_001"
+    },
+    "trial_name": "task_001__ArFyMq3",
+    "trials_dir": "/Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/task_001/validation_1796458840589948000/oracle/2026-12-05__13-50-51",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "fd03a7e6-283b-4cb0-8ada-4803c6525f9b"
+}

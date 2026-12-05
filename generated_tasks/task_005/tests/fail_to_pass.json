@@ -1,0 +1,8 @@
+[
+  "test_feature.py::test_isolated_filesystem_initial_files",
+  "test_feature.py::test_initial_files_empty_mapping",
+  "test_feature.py::test_initial_files_reject_parent_traversal",
+  "test_feature.py::test_initial_files_reject_absolute_path",
+  "test_feature.py::test_initial_files_cleanup_after_exit",
+  "test_feature.py::test_initial_files_invalid_content"
+]

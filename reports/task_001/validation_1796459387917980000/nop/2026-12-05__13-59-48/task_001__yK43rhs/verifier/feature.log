@@ -1,0 +1,45 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_______________________ test_regex_valid_string_pattern ________________________
+
+    def test_regex_valid_string_pattern():
+>       from click.types import Regex
+E       ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)
+
+/tests/test_feature.py:8: ImportError
+___________________ test_regex_invalid_raises_bad_parameter ____________________
+
+    def test_regex_invalid_raises_bad_parameter():
+>       from click.types import Regex
+E       ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)
+
+/tests/test_feature.py:23: ImportError
+____________________ test_regex_compiled_pattern_and_flags _____________________
+
+    def test_regex_compiled_pattern_and_flags():
+>       from click.types import Regex
+E       ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)
+
+/tests/test_feature.py:41: ImportError
+________________________ test_regex_match_entire_false _________________________
+
+    def test_regex_match_entire_false():
+>       from click.types import Regex
+E       ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)
+
+/tests/test_feature.py:57: ImportError
+_________________________ test_regex_metavar_and_help __________________________
+
+    def test_regex_metavar_and_help():
+>       from click.types import Regex
+E       ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)
+
+/tests/test_feature.py:84: ImportError
+---------------- generated xml file: /logs/verifier/feature.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_regex_valid_string_pattern - ImportErro...
+FAILED ../tests/test_feature.py::test_regex_invalid_raises_bad_parameter - Im...
+FAILED ../tests/test_feature.py::test_regex_compiled_pattern_and_flags - Impo...
+FAILED ../tests/test_feature.py::test_regex_match_entire_false - ImportError:...
+FAILED ../tests/test_feature.py::test_regex_metavar_and_help - ImportError: c...
+5 failed in 0.02s

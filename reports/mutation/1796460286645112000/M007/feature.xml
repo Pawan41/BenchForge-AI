@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="5" time="0.035" timestamp="2026-12-05T14:14:48.112941+05:30" hostname="192.168.1.12"><testcase classname="test_feature" name="test_hidden_cursor_interactive" time="0.000"><failure message="AssertionError: assert '' == '\x1b[?25l'&#10;  &#10;  - #x1B[?25l">def test_hidden_cursor_interactive():
+        stream = DummyTTY()
+        with click.termui.hidden_cursor(file=stream):
+&gt;           assert stream.getvalue() == "\033[?25l"
+E           AssertionError: assert '' == '\x1b[?25l'
+E             
+E             - #x1B[?25l
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-fttnch8s/test_feature.py:19: AssertionError</failure></testcase><testcase classname="test_feature" name="test_hidden_cursor_default_stream" time="0.000"><failure message="AssertionError: assert '' == '\x1b[?25l'&#10;  &#10;  - #x1B[?25l">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x103987290&gt;
+
+    def test_hidden_cursor_default_stream(monkeypatch):
+        stream = DummyTTY()
+        monkeypatch.setattr(click.termui.sys, "stdout", stream)
+        with click.termui.hidden_cursor():
+&gt;           assert stream.getvalue() == "\033[?25l"
+E           AssertionError: assert '' == '\x1b[?25l'
+E             
+E             - #x1B[?25l
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-fttnch8s/test_feature.py:27: AssertionError</failure></testcase><testcase classname="test_feature" name="test_hidden_cursor_non_interactive" time="0.000" /><testcase classname="test_feature" name="test_hidden_cursor_restores_on_exception" time="0.000"><failure message="AssertionError: assert '\x1b[?25h' == '\x1b[?25l\x1b[?25h'&#10;  &#10;  - #x1B[?25l#x1B[?25h&#10;  + #x1B[?25h">def test_hidden_cursor_restores_on_exception():
+        stream = DummyTTY()
+        with pytest.raises(RuntimeError):
+            with click.termui.hidden_cursor(file=stream):
+                raise RuntimeError("boom")
+&gt;       assert stream.getvalue() == "\033[?25l\033[?25h"
+E       AssertionError: assert '\x1b[?25h' == '\x1b[?25l\x1b[?25h'
+E         
+E         - #x1B[?25l#x1B[?25h
+E         + #x1B[?25h
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-fttnch8s/test_feature.py:43: AssertionError</failure></testcase><testcase classname="test_feature" name="test_hidden_cursor_restores_on_keyboard_interrupt" time="0.000"><failure message="AssertionError: assert '\x1b[?25h' == '\x1b[?25l\x1b[?25h'&#10;  &#10;  - #x1B[?25l#x1B[?25h&#10;  + #x1B[?25h">def test_hidden_cursor_restores_on_keyboard_interrupt():
+        stream = DummyTTY()
+        with pytest.raises(KeyboardInterrupt):
+            with click.termui.hidden_cursor(file=stream):
+                raise KeyboardInterrupt()
+&gt;       assert stream.getvalue() == "\033[?25l\033[?25h"
+E       AssertionError: assert '\x1b[?25h' == '\x1b[?25l\x1b[?25h'
+E         
+E         - #x1B[?25l#x1B[?25h
+E         + #x1B[?25h
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-fttnch8s/test_feature.py:51: AssertionError</failure></testcase></testsuite></testsuites>

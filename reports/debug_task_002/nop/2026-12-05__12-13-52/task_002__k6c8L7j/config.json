@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "generated_tasks/task_002"
+    },
+    "trial_name": "task_002__k6c8L7j",
+    "trials_dir": "reports/debug_task_002/nop/2026-12-05__12-13-52",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "be6d530a-46f5-4b55-8083-1891e5383802"
+}

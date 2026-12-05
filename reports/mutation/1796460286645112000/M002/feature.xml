@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="6" time="0.039" timestamp="2026-12-05T14:14:47.088097+05:30" hostname="192.168.1.12"><testcase classname="test_feature" name="test_regex_valid_string_pattern" time="0.000" /><testcase classname="test_feature" name="test_regex_invalid_raises_bad_parameter" time="0.000"><failure message="assert 0 != 0&#10; +  where 0 = &lt;Result okay&gt;.exit_code">def test_regex_invalid_raises_bad_parameter():
+        from click.types import Regex
+        regex_type = Regex(r"^\d{3}-\d{2}-\d{4}$")
+    
+        @click.command()
+        @click.option("--ssn", type=regex_type)
+        def cli(ssn):
+            click.echo(f"SSN: {ssn}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--ssn", "invalid-ssn"])
+&gt;       assert result.exit_code != 0
+E       assert 0 != 0
+E        +  where 0 = &lt;Result okay&gt;.exit_code
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-pbxyz0l7/test_feature.py:33: AssertionError</failure></testcase><testcase classname="test_feature" name="test_regex_compiled_pattern_and_flags" time="0.000" /><testcase classname="test_feature" name="test_regex_match_entire_false" time="0.000"><failure message="assert 0 != 0&#10; +  where 0 = &lt;Result okay&gt;.exit_code">def test_regex_match_entire_false():
+        from click.types import Regex
+        # Partial matching
+        regex_type = Regex(r"\d{3}", match_entire=False)
+    
+        @click.command()
+        @click.option("--code", type=regex_type)
+        def cli(code):
+            click.echo(f"Code: {code}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--code", "abc123xyz"])
+        assert result.exit_code == 0
+        assert result.output == "Code: abc123xyz\n"
+    
+        # Full match fails if match_entire=True (default)
+        regex_full = Regex(r"\d{3}")
+    
+        @click.command()
+        @click.option("--code", type=regex_full)
+        def cli2(code):
+            click.echo(f"Code: {code}")
+    
+        result2 = runner.invoke(cli2, ["--code", "abc123xyz"])
+&gt;       assert result2.exit_code != 0
+E       assert 0 != 0
+E        +  where 0 = &lt;Result okay&gt;.exit_code
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-pbxyz0l7/test_feature.py:80: AssertionError</failure></testcase><testcase classname="test_feature" name="test_regex_metavar_and_help" time="0.001" /><testcase classname="test_feature" name="test_regex_string_pattern_with_flags" time="0.000"><failure message="assert 0 != 0&#10; +  where 0 = &lt;Result okay&gt;.exit_code">def test_regex_string_pattern_with_flags():
+        from click.types import Regex
+    
+        regex_type = Regex(r"[a-z]+", flags=re.IGNORECASE)
+    
+        @click.command()
+        @click.argument("word", type=regex_type)
+        def cli(word):
+            click.echo(word)
+    
+        runner = CliRunner()
+    
+        result = runner.invoke(cli, ["HELLO"])
+        assert result.exit_code == 0
+        assert result.output == "HELLO\n"
+    
+        result = runner.invoke(cli, ["123"])
+&gt;       assert result.exit_code != 0
+E       assert 0 != 0
+E        +  where 0 = &lt;Result okay&gt;.exit_code
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-pbxyz0l7/test_feature.py:124: AssertionError</failure></testcase></testsuite></testsuites>

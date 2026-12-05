@@ -1,0 +1,247 @@
+[
+  {
+    "task": "task_001",
+    "validated": true,
+    "report": "reports/task_001/validation_1796465525950297000",
+    "details": {
+      "nop": {
+        "exit_code": 0,
+        "accepted": true,
+        "seconds": 17.63,
+        "regression_counts": {
+          "total": 2459,
+          "passed": 2434,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 25
+        },
+        "reward": 0.0,
+        "feature": {
+          "total": 6,
+          "passed": 0,
+          "failed": 6,
+          "errors": 0,
+          "skipped": 0
+        },
+        "regression_evidence": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "accepted": true,
+        "seconds": 15.23,
+        "regression_counts": {
+          "total": 2459,
+          "passed": 2434,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 25
+        },
+        "reward": 1.0,
+        "feature": {
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "regression_evidence": true
+      }
+    }
+  },
+  {
+    "task": "task_002",
+    "validated": true,
+    "report": "reports/task_002/validation_1796465558821001000",
+    "details": {
+      "nop": {
+        "exit_code": 0,
+        "accepted": true,
+        "seconds": 14.53,
+        "regression_counts": {
+          "total": 2459,
+          "passed": 2434,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 25
+        },
+        "reward": 0.0,
+        "feature": {
+          "total": 9,
+          "passed": 0,
+          "failed": 9,
+          "errors": 0,
+          "skipped": 0
+        },
+        "regression_evidence": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "accepted": true,
+        "seconds": 14.07,
+        "regression_counts": {
+          "total": 2459,
+          "passed": 2434,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 25
+        },
+        "reward": 1.0,
+        "feature": {
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "regression_evidence": true
+      }
+    }
+  },
+  {
+    "task": "task_003",
+    "validated": true,
+    "report": "reports/task_003/validation_1796465587430193000",
+    "details": {
+      "nop": {
+        "exit_code": 0,
+        "accepted": true,
+        "seconds": 14.12,
+        "regression_counts": {
+          "total": 2459,
+          "passed": 2434,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 25
+        },
+        "reward": 0.0,
+        "feature": {
+          "total": 5,
+          "passed": 0,
+          "failed": 5,
+          "errors": 0,
+          "skipped": 0
+        },
+        "regression_evidence": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "accepted": true,
+        "seconds": 14.49,
+        "regression_counts": {
+          "total": 2459,
+          "passed": 2434,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 25
+        },
+        "reward": 1.0,
+        "feature": {
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "regression_evidence": true
+      }
+    }
+  },
+  {
+    "task": "task_004",
+    "validated": true,
+    "report": "reports/task_004/validation_1796465616047555000",
+    "details": {
+      "nop": {
+        "exit_code": 0,
+        "accepted": true,
+        "seconds": 14.39,
+        "regression_counts": {
+          "total": 2459,
+          "passed": 2434,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 25
+        },
+        "reward": 0.0,
+        "feature": {
+          "total": 3,
+          "passed": 0,
+          "failed": 3,
+          "errors": 0,
+          "skipped": 0
+        },
+        "regression_evidence": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "accepted": true,
+        "seconds": 14.89,
+        "regression_counts": {
+          "total": 2459,
+          "passed": 2434,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 25
+        },
+        "reward": 1.0,
+        "feature": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "regression_evidence": true
+      }
+    }
+  },
+  {
+    "task": "task_005",
+    "validated": true,
+    "report": "reports/task_005/validation_1796465645331130000",
+    "details": {
+      "nop": {
+        "exit_code": 0,
+        "accepted": true,
+        "seconds": 14.73,
+        "regression_counts": {
+          "total": 2459,
+          "passed": 2434,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 25
+        },
+        "reward": 0.0,
+        "feature": {
+          "total": 6,
+          "passed": 0,
+          "failed": 6,
+          "errors": 0,
+          "skipped": 0
+        },
+        "regression_evidence": true
+      },
+      "oracle": {
+        "exit_code": 0,
+        "accepted": true,
+        "seconds": 14.85,
+        "regression_counts": {
+          "total": 2459,
+          "passed": 2434,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 25
+        },
+        "reward": 1.0,
+        "feature": {
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "regression_evidence": true
+      }
+    }
+  }
+]

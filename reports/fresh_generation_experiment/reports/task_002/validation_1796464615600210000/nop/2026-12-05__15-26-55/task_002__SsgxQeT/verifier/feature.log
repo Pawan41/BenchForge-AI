@@ -1,0 +1,53 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+__________________________ test_custom_counter_format __________________________
+
+    def test_custom_counter_format():
+        from click._termui_impl import ProgressBar
+        import click
+    
+        output = io.StringIO()
+>       with ProgressBar(range(10), counter_format="[{pos} of {length}]", file=output) as bar:
+E       TypeError: ProgressBar.__init__() got an unexpected keyword argument 'counter_format'
+
+/tests/test_feature.py:8: TypeError
+_____________________ test_custom_counter_format_forwarded _____________________
+
+    def test_custom_counter_format_forwarded():
+        import click
+    
+        output = io.StringIO()
+>       with click.progressbar(range(5), counter_format="{pos}/{length} items", file=output) as bar:
+E       TypeError: progressbar() got an unexpected keyword argument 'counter_format'
+
+/tests/test_feature.py:18: TypeError
+______________________ test_counter_format_unknown_length ______________________
+
+    def test_counter_format_unknown_length():
+        from click._termui_impl import ProgressBar
+    
+        # Unknown length (length is None)
+        def gen():
+            yield from [1, 2, 3]
+    
+>       bar = ProgressBar(gen(), counter_format="[{pos} / {length}]")
+E       TypeError: ProgressBar.__init__() got an unexpected keyword argument 'counter_format'
+
+/tests/test_feature.py:31: TypeError
+_________________________ test_default_counter_format __________________________
+
+    def test_default_counter_format():
+        from click._termui_impl import ProgressBar
+    
+        bar = ProgressBar(range(10))
+>       assert bar.counter_format == "{pos}/{length}"
+E       AttributeError: 'ProgressBar' object has no attribute 'counter_format'
+
+/tests/test_feature.py:41: AttributeError
+---------------- generated xml file: /logs/verifier/feature.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_custom_counter_format - TypeError: Prog...
+FAILED ../tests/test_feature.py::test_custom_counter_format_forwarded - TypeE...
+FAILED ../tests/test_feature.py::test_counter_format_unknown_length - TypeErr...
+FAILED ../tests/test_feature.py::test_default_counter_format - AttributeError...
+4 failed in 0.02s

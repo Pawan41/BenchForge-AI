@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="6" time="0.019" timestamp="2026-12-05T06:04:23.006459+00:00" hostname="901a7414aef3"><testcase classname="test_feature" name="test_format_table_headers_and_divider" time="0.000"><failure message="AssertionError: assert 'Bob    User' == 'Bob    User '&#10;  &#10;  - Bob    User &#10;  ?            -&#10;  + Bob    User">def test_format_table_headers_and_divider():
+        headers = ["Name", "Role"]
+        rows = [["Alice", "Admin"], ["Bob", "User"]]
+        result = format_table(headers, rows)
+        lines = result.splitlines()
+    
+        assert len(lines) == 4
+        assert lines[0] == "Name   Role"
+        assert lines[1] == "-----  -----"
+        assert lines[2] == "Alice  Admin"
+&gt;       assert lines[3] == "Bob    User "
+E       AssertionError: assert 'Bob    User' == 'Bob    User '
+E         
+E         - Bob    User 
+E         ?            -
+E         + Bob    User
+
+/tests/test_feature.py:17: AssertionError</failure></testcase><testcase classname="test_feature" name="test_format_table_no_headers" time="0.000"><failure message="AssertionError: assert 'Bob    User' == 'Bob    User '&#10;  &#10;  - Bob    User &#10;  ?            -&#10;  + Bob    User">def test_format_table_no_headers():
+        rows = [["Alice", "Admin"], ["Bob", "User"]]
+        result = format_table(None, rows)
+        lines = result.splitlines()
+    
+        assert len(lines) == 2
+        assert lines[0] == "Alice  Admin"
+&gt;       assert lines[1] == "Bob    User "
+E       AssertionError: assert 'Bob    User' == 'Bob    User '
+E         
+E         - Bob    User 
+E         ?            -
+E         + Bob    User
+
+/tests/test_feature.py:27: AssertionError</failure></testcase><testcase classname="test_feature" name="test_format_table_ansi_awareness" time="0.000"><failure message="AssertionError: assert 'Bob    User' == 'Bob    User '&#10;  &#10;  - Bob    User &#10;  ?            -&#10;  + Bob    User">def test_format_table_ansi_awareness():
+        styled_alice = style("Alice", fg="red", bold=True)
+        styled_admin = style("Admin", fg="green")
+        headers = ["Name", "Role"]
+        rows = [[styled_alice, styled_admin], ["Bob", "User"]]
+    
+        result = format_table(headers, rows)
+        plain_lines = [strip_ansi(line) for line in result.splitlines()]
+    
+        # Visible width should match plain alignment identically
+        assert plain_lines[0] == "Name   Role"
+        assert plain_lines[1] == "-----  -----"
+        assert plain_lines[2] == "Alice  Admin"
+&gt;       assert plain_lines[3] == "Bob    User "
+E       AssertionError: assert 'Bob    User' == 'Bob    User '
+E         
+E         - Bob    User 
+E         ?            -
+E         + Bob    User
+
+/tests/test_feature.py:43: AssertionError</failure></testcase><testcase classname="test_feature" name="test_format_table_uneven_rows" time="0.000"><failure message="AssertionError: assert 'A           ' == 'A               '&#10;  &#10;  - A               &#10;  ?             ----&#10;  + A">def test_format_table_uneven_rows():
+        headers = ["Col1", "Col2", "Col3"]
+        rows = [
+            ["A"],
+            ["B", "C"],
+            ["D", "E", "F"],
+        ]
+        result = format_table(headers, rows)
+        lines = result.splitlines()
+    
+        assert len(lines) == 5
+        assert lines[0] == "Col1  Col2  Col3"
+        assert lines[1] == "----  ----  ----"
+&gt;       assert lines[2] == "A               "
+E       AssertionError: assert 'A           ' == 'A               '
+E         
+E         - A               
+E         ?             ----
+E         + A
+
+/tests/test_feature.py:59: AssertionError</failure></testcase><testcase classname="test_feature" name="test_format_table_custom_spacing" time="0.000" /><testcase classname="test_feature" name="test_format_table_max_width" time="0.000"><failure message="AssertionError: assert 62 &lt;= 40&#10; +  where 62 = term_len('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB')">def test_format_table_max_width():
+        headers = ["LongHeaderOne", "LongHeaderTwo"]
+        rows = [["A" * 30, "B" * 30]]
+        result = format_table(headers, rows, max_width=40)
+        lines = result.splitlines()
+    
+        for line in lines:
+&gt;           assert term_len(line) &lt;= 40
+E           AssertionError: assert 62 &lt;= 40
+E            +  where 62 = term_len('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA  BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB')
+
+/tests/test_feature.py:82: AssertionError</failure></testcase></testsuite></testsuites>

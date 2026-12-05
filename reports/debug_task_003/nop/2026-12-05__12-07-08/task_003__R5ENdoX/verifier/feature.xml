@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="5" time="0.019" timestamp="2026-12-05T06:37:18.428132+00:00" hostname="273cb0a1b47f"><testcase classname="test_feature" name="test_hidden_cursor_interactive" time="0.000"><failure message="AttributeError: module 'click.termui' has no attribute 'hidden_cursor'">def test_hidden_cursor_interactive():
+        stream = DummyTTY()
+&gt;       with click.termui.hidden_cursor(file=stream):
+E       AttributeError: module 'click.termui' has no attribute 'hidden_cursor'
+
+/tests/test_feature.py:18: AttributeError</failure></testcase><testcase classname="test_feature" name="test_hidden_cursor_default_stream" time="0.000"><failure message="AttributeError: module 'click.termui' has no attribute 'hidden_cursor'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xffffb5ed5df0&gt;
+
+    def test_hidden_cursor_default_stream(monkeypatch):
+        stream = DummyTTY()
+        monkeypatch.setattr(click.termui.sys, "stdout", stream)
+&gt;       with click.termui.hidden_cursor():
+E       AttributeError: module 'click.termui' has no attribute 'hidden_cursor'
+
+/tests/test_feature.py:26: AttributeError</failure></testcase><testcase classname="test_feature" name="test_hidden_cursor_non_interactive" time="0.000"><failure message="AttributeError: module 'click.termui' has no attribute 'hidden_cursor'">def test_hidden_cursor_non_interactive():
+        stream = DummyNonTTY()
+&gt;       with click.termui.hidden_cursor(file=stream):
+E       AttributeError: module 'click.termui' has no attribute 'hidden_cursor'
+
+/tests/test_feature.py:33: AttributeError</failure></testcase><testcase classname="test_feature" name="test_hidden_cursor_restores_on_exception" time="0.000"><failure message="AttributeError: module 'click.termui' has no attribute 'hidden_cursor'">def test_hidden_cursor_restores_on_exception():
+        stream = DummyTTY()
+        with pytest.raises(RuntimeError):
+&gt;           with click.termui.hidden_cursor(file=stream):
+E           AttributeError: module 'click.termui' has no attribute 'hidden_cursor'
+
+/tests/test_feature.py:41: AttributeError</failure></testcase><testcase classname="test_feature" name="test_hidden_cursor_restores_on_keyboard_interrupt" time="0.000"><failure message="AttributeError: module 'click.termui' has no attribute 'hidden_cursor'">def test_hidden_cursor_restores_on_keyboard_interrupt():
+        stream = DummyTTY()
+        with pytest.raises(KeyboardInterrupt):
+&gt;           with click.termui.hidden_cursor(file=stream):
+E           AttributeError: module 'click.termui' has no attribute 'hidden_cursor'
+
+/tests/test_feature.py:49: AttributeError</failure></testcase></testsuite></testsuites>

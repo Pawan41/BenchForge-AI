@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="0.018" timestamp="2026-12-05T09:57:01.278126+00:00" hostname="75723bd12450"><testcase classname="test_feature" name="test_custom_counter_format" time="0.003"><failure message="TypeError: ProgressBar.__init__() got an unexpected keyword argument 'counter_format'">def test_custom_counter_format():
+        from click._termui_impl import ProgressBar
+        import click
+    
+        output = io.StringIO()
+&gt;       with ProgressBar(range(10), counter_format="[{pos} of {length}]", file=output) as bar:
+E       TypeError: ProgressBar.__init__() got an unexpected keyword argument 'counter_format'
+
+/tests/test_feature.py:8: TypeError</failure></testcase><testcase classname="test_feature" name="test_custom_counter_format_forwarded" time="0.000"><failure message="TypeError: progressbar() got an unexpected keyword argument 'counter_format'">def test_custom_counter_format_forwarded():
+        import click
+    
+        output = io.StringIO()
+&gt;       with click.progressbar(range(5), counter_format="{pos}/{length} items", file=output) as bar:
+E       TypeError: progressbar() got an unexpected keyword argument 'counter_format'
+
+/tests/test_feature.py:18: TypeError</failure></testcase><testcase classname="test_feature" name="test_counter_format_unknown_length" time="0.000"><failure message="TypeError: ProgressBar.__init__() got an unexpected keyword argument 'counter_format'">def test_counter_format_unknown_length():
+        from click._termui_impl import ProgressBar
+    
+        # Unknown length (length is None)
+        def gen():
+            yield from [1, 2, 3]
+    
+&gt;       bar = ProgressBar(gen(), counter_format="[{pos} / {length}]")
+E       TypeError: ProgressBar.__init__() got an unexpected keyword argument 'counter_format'
+
+/tests/test_feature.py:31: TypeError</failure></testcase><testcase classname="test_feature" name="test_default_counter_format" time="0.000"><failure message="AttributeError: 'ProgressBar' object has no attribute 'counter_format'">def test_default_counter_format():
+        from click._termui_impl import ProgressBar
+    
+        bar = ProgressBar(range(10))
+&gt;       assert bar.counter_format == "{pos}/{length}"
+E       AttributeError: 'ProgressBar' object has no attribute 'counter_format'
+
+/tests/test_feature.py:41: AttributeError</failure></testcase></testsuite></testsuites>

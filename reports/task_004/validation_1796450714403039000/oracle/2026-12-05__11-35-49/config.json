@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__11-35-49",
+    "jobs_dir": "/Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/task_004/validation_1796450714403039000/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "/Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/generated_tasks/task_004"
+        }
+    ]
+}

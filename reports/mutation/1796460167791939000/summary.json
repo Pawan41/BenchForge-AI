@@ -1,0 +1,269 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "method": "targeted source mutations; local pytest; not Harbor",
+  "controls": [
+    {
+      "task": 1,
+      "exit_code": 0,
+      "total": 5,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 5
+    },
+    {
+      "task": 2,
+      "exit_code": 0,
+      "total": 8,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 8
+    },
+    {
+      "task": 3,
+      "exit_code": 0,
+      "total": 5,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 5
+    },
+    {
+      "task": 4,
+      "exit_code": 0,
+      "total": 3,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3
+    },
+    {
+      "task": 5,
+      "exit_code": 0,
+      "total": 6,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 6
+    }
+  ],
+  "counts": {
+    "killed": 13,
+    "survived": 2,
+    "invalid": 0
+  },
+  "mutation_score_percent": 86.66666666666667,
+  "mutants": [
+    {
+      "id": "M001",
+      "task": "task_001",
+      "description": "Ignore compilation flags",
+      "evidence": {
+        "exit_code": 0,
+        "total": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 5
+      },
+      "status": "survived"
+    },
+    {
+      "id": "M002",
+      "task": "task_001",
+      "description": "Bypass invalid input validation",
+      "evidence": {
+        "exit_code": 1,
+        "total": 5,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 3
+      },
+      "status": "killed"
+    },
+    {
+      "id": "M003",
+      "task": "task_001",
+      "description": "Disable partial matching",
+      "evidence": {
+        "exit_code": 1,
+        "total": 5,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 4
+      },
+      "status": "killed"
+    },
+    {
+      "id": "M004",
+      "task": "task_002",
+      "description": "Ignore ANSI-aware padding",
+      "evidence": {
+        "exit_code": 0,
+        "total": 8,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 8
+      },
+      "status": "survived"
+    },
+    {
+      "id": "M005",
+      "task": "task_002",
+      "description": "Remove column padding",
+      "evidence": {
+        "exit_code": 1,
+        "total": 8,
+        "failed": 4,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 4
+      },
+      "status": "killed"
+    },
+    {
+      "id": "M006",
+      "task": "task_002",
+      "description": "Ignore maximum width",
+      "evidence": {
+        "exit_code": 1,
+        "total": 8,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 5
+      },
+      "status": "killed"
+    },
+    {
+      "id": "M007",
+      "task": "task_003",
+      "description": "Remove cursor hiding",
+      "evidence": {
+        "exit_code": 1,
+        "total": 5,
+        "failed": 4,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 1
+      },
+      "status": "killed"
+    },
+    {
+      "id": "M008",
+      "task": "task_003",
+      "description": "Remove cursor restoration",
+      "evidence": {
+        "exit_code": 1,
+        "total": 5,
+        "failed": 4,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 1
+      },
+      "status": "killed"
+    },
+    {
+      "id": "M009",
+      "task": "task_003",
+      "description": "Ignore TTY checks",
+      "evidence": {
+        "exit_code": 1,
+        "total": 5,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 4
+      },
+      "status": "killed"
+    },
+    {
+      "id": "M010",
+      "task": "task_004",
+      "description": "Incorrect default",
+      "evidence": {
+        "exit_code": 1,
+        "total": 3,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 2
+      },
+      "status": "killed"
+    },
+    {
+      "id": "M011",
+      "task": "task_004",
+      "description": "Disable flag behavior",
+      "evidence": {
+        "exit_code": 1,
+        "total": 3,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 0
+      },
+      "status": "killed"
+    },
+    {
+      "id": "M012",
+      "task": "task_004",
+      "description": "Ignore custom help",
+      "evidence": {
+        "exit_code": 1,
+        "total": 3,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 2
+      },
+      "status": "killed"
+    },
+    {
+      "id": "M013",
+      "task": "task_005",
+      "description": "Corrupt binary content",
+      "evidence": {
+        "exit_code": 1,
+        "total": 6,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 5
+      },
+      "status": "killed"
+    },
+    {
+      "id": "M014",
+      "task": "task_005",
+      "description": "Disable nested directory creation",
+      "evidence": {
+        "exit_code": 1,
+        "total": 6,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 5
+      },
+      "status": "killed"
+    },
+    {
+      "id": "M015",
+      "task": "task_005",
+      "description": "Remove initialization-failure cleanup",
+      "evidence": {
+        "exit_code": 1,
+        "total": 6,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 4
+      },
+      "status": "killed"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+.F...                                                                    [100%]
+=================================== FAILURES ===================================
+___________________ test_regex_invalid_raises_bad_parameter ____________________
+
+    def test_regex_invalid_raises_bad_parameter():
+        regex_type = Regex(r"^\d{3}-\d{2}-\d{4}$")
+    
+        @click.command()
+        @click.option("--ssn", type=regex_type)
+        def cli(ssn):
+            click.echo(f"SSN: {ssn}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--ssn", "invalid-ssn"])
+        assert result.exit_code != 0
+>       assert "'invalid-ssn' does not match the pattern '^\\d{3}-\\d{2}-\\d{4}$'." in result.output
+E       assert "'invalid-ssn' does not match the pattern '^\\d{3}-\\d{2}-\\d{4}$'." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--ssn': 'invalid-ssn' does not match the pattern '^\\\\d{3}-\\\\d{2}-\\\\d{4}$'.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--ssn': 'invalid-ssn' does not match the pattern '^\\\\d{3}-\\\\d{2}-\\\\d{4}$'.\n" = <Result SystemExit(2)>.output
+
+/tests/test_feature.py:33: AssertionError
+---------------- generated xml file: /logs/verifier/feature.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_regex_invalid_raises_bad_parameter - as...
+1 failed, 4 passed in 0.02s

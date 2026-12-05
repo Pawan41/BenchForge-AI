@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="0.049" timestamp="2026-12-05T14:12:50.503250+05:30" hostname="192.168.1.12"><testcase classname="test_feature" name="test_isolated_filesystem_initial_files" time="0.001"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/tmpig1si32c/nested/subdir'">def test_isolated_filesystem_initial_files():
+        runner = click.testing.CliRunner()
+    
+        initial_files = {
+            "config.yaml": "key: value",
+            "binary.bin": b"\x00\x01\x02\xff",
+            "nested/subdir/input.txt": "nested content",
+        }
+    
+&gt;       with runner.isolated_filesystem(initial_files=initial_files) as fs_path:
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-kik2agdl/test_feature.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/anaconda3/envs/benchforge/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-kik2agdl/repo/src/click/testing.py:803: in isolated_filesystem
+    destination.parent.mkdir(parents=False, exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/tmpig1si32c/nested/subdir')
+mode = 511, parents = False, exist_ok = True
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+&gt;           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/tmpig1si32c/nested/subdir'
+
+/opt/anaconda3/envs/benchforge/lib/python3.12/pathlib.py:1311: FileNotFoundError</failure></testcase><testcase classname="test_feature" name="test_initial_files_empty_mapping" time="0.000" /><testcase classname="test_feature" name="test_initial_files_reject_parent_traversal" time="0.002" /><testcase classname="test_feature" name="test_initial_files_reject_absolute_path" time="0.000" /><testcase classname="test_feature" name="test_initial_files_cleanup_after_exit" time="0.000" /><testcase classname="test_feature" name="test_initial_files_invalid_content" time="0.000" /></testsuite></testsuites>

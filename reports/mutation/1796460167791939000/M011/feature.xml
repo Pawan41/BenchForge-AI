@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="0.037" timestamp="2026-12-05T14:12:49.886704+05:30" hostname="192.168.1.12"><testcase classname="test_feature" name="test_dry_run_option_default" time="0.001"><failure message="assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code">def test_dry_run_option_default():
+        from click.decorators import dry_run_option
+        @click.command()
+        @dry_run_option()
+        def cli(dry_run: bool):
+            click.echo(f"dry_run={dry_run}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, [])
+        assert result.exit_code == 0
+        assert result.output.strip() == "dry_run=False"
+    
+        result = runner.invoke(cli, ["--dry-run"])
+&gt;       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-cmdrb_p_/test_feature.py:18: AssertionError</failure></testcase><testcase classname="test_feature" name="test_dry_run_option_custom_decls" time="0.000"><failure message="assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code">def test_dry_run_option_custom_decls():
+        from click.decorators import dry_run_option
+        @click.command()
+        @dry_run_option("-n", "--dry-run")
+        def cli(dry_run: bool):
+            click.echo(f"dry_run={dry_run}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["-n"])
+&gt;       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-cmdrb_p_/test_feature.py:31: AssertionError</failure></testcase><testcase classname="test_feature" name="test_dry_run_option_custom_kwargs" time="0.001"><failure message="assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code">def test_dry_run_option_custom_kwargs():
+        from click.decorators import dry_run_option
+        custom_help = "Do not actually execute actions."
+    
+        @click.command()
+        @dry_run_option(help=custom_help)
+        def cli(dry_run: bool):
+            click.echo(f"dry_run={dry_run}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--help"])
+        assert result.exit_code == 0
+        assert custom_help in result.output
+    
+        result = runner.invoke(cli, ["--dry-run"])
+&gt;       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-cmdrb_p_/test_feature.py:50: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="0.039" timestamp="2026-12-05T14:14:46.962936+05:30" hostname="192.168.1.12"><testcase classname="test_feature" name="test_regex_valid_string_pattern" time="0.000" /><testcase classname="test_feature" name="test_regex_invalid_raises_bad_parameter" time="0.001" /><testcase classname="test_feature" name="test_regex_compiled_pattern_and_flags" time="0.000" /><testcase classname="test_feature" name="test_regex_match_entire_false" time="0.000" /><testcase classname="test_feature" name="test_regex_metavar_and_help" time="0.000" /><testcase classname="test_feature" name="test_regex_string_pattern_with_flags" time="0.001"><failure message="assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code">def test_regex_string_pattern_with_flags():
+        from click.types import Regex
+    
+        regex_type = Regex(r"[a-z]+", flags=re.IGNORECASE)
+    
+        @click.command()
+        @click.argument("word", type=regex_type)
+        def cli(word):
+            click.echo(word)
+    
+        runner = CliRunner()
+    
+        result = runner.invoke(cli, ["HELLO"])
+&gt;       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-pbxyz0l7/test_feature.py:120: AssertionError</failure></testcase></testsuite></testsuites>

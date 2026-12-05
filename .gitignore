@@ -1,0 +1,46 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.streamlit/secrets.toml
+test_api.py
+
+# Local repository workspace
+workspace/
+
+# Backup files
+generated_tasks_*/
+main_*backup.py
+main_v*.py
+main_incomplete.py
+benchforge_v3.py
+
+# Harbor internal artifacts
+reports/**/agent/
+reports/**/environment/
+reports/**/trajectory.json
+reports/**/trajectory.jsonl
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+
+# IDE settings
+.vscode/
+.idea/

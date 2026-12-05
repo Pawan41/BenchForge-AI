@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "generated_tasks/task_001"
+    },
+    "trial_name": "task_001__Vex3fS7",
+    "trials_dir": "reports/compliance_task_001/nop/2026-12-05__14-48-34",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c18e8c54-e488-4561-bbb1-b824daac017d"
+}

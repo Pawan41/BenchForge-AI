@@ -1,0 +1,29 @@
+.F..                                                                     [100%]
+=================================== FAILURES ===================================
+______________________ test_option_case_sensitive_default ______________________
+
+    def test_option_case_sensitive_default():
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        @click.option("--format")
+        def cli(format):
+            click.echo(f"format:{format}")
+    
+        runner = CliRunner()
+        res1 = runner.invoke(cli, ["--format", "json"])
+        assert res1.exit_code == 0
+        assert res1.output.strip() == "format:json"
+    
+        res2 = runner.invoke(cli, ["--FORMAT", "json"])
+        assert res2.exit_code != 0
+>       assert "No such option: --FORMAT" in res2.output
+E       assert 'No such option: --FORMAT' in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such option '--FORMAT'.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such option '--FORMAT'.\n" = <Result SystemExit(2)>.output
+
+/tests/test_feature.py:43: AssertionError
+---------------- generated xml file: /logs/verifier/feature.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_option_case_sensitive_default - assert ...
+1 failed, 3 passed in 0.01s

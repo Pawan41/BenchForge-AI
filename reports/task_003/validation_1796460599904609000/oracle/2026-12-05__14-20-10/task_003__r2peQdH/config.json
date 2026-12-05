@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "/Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/generated_tasks/task_003"
+    },
+    "trial_name": "task_003__r2peQdH",
+    "trials_dir": "/Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/task_003/validation_1796460599904609000/oracle/2026-12-05__14-20-10",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f900d925-bd96-4711-9a52-513f8129dd6f"
+}

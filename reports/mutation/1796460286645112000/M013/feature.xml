@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="0.041" timestamp="2026-12-05T14:14:49.224474+05:30" hostname="192.168.1.12"><testcase classname="test_feature" name="test_isolated_filesystem_initial_files" time="0.001"><failure message="AssertionError: assert b'' == b'\x00\x01\x02\xff'&#10;  &#10;  Use -v to get more diff">def test_isolated_filesystem_initial_files():
+        runner = click.testing.CliRunner()
+    
+        initial_files = {
+            "config.yaml": "key: value",
+            "binary.bin": b"\x00\x01\x02\xff",
+            "nested/subdir/input.txt": "nested content",
+        }
+    
+        with runner.isolated_filesystem(initial_files=initial_files) as fs_path:
+            # Check text file
+            config_path = Path(fs_path) / "config.yaml"
+            assert config_path.is_file()
+            assert config_path.read_text(encoding="utf-8") == "key: value"
+    
+            # Check binary file
+            bin_path = Path(fs_path) / "binary.bin"
+            assert bin_path.is_file()
+&gt;           assert bin_path.read_bytes() == b"\x00\x01\x02\xff"
+E           AssertionError: assert b'' == b'\x00\x01\x02\xff'
+E             
+E             Use -v to get more diff
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:25: AssertionError</failure></testcase><testcase classname="test_feature" name="test_initial_files_empty_mapping" time="0.000" /><testcase classname="test_feature" name="test_initial_files_reject_parent_traversal" time="0.002" /><testcase classname="test_feature" name="test_initial_files_reject_absolute_path" time="0.000" /><testcase classname="test_feature" name="test_initial_files_cleanup_after_exit" time="0.000" /><testcase classname="test_feature" name="test_initial_files_invalid_content" time="0.001" /></testsuite></testsuites>

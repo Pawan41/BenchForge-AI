@@ -1,0 +1,13 @@
+{
+  "title": "Case-insensitive Choice value retention",
+  "behavior": "Add a `normalize_result` parameter (boolean, defaulting to `False`) to `click.Choice` which, when `case_sensitive=False` and `normalize_result=True`, returns the matched canonical choice from the choice list instead of returning the user-entered casing.",
+  "acceptance_criteria": [
+    "`Choice(['Apple', 'Banana'], case_sensitive=False, normalize_result=True).convert('apple', None, None)` returns `'Apple'`.",
+    "`Choice(['Apple', 'Banana'], case_sensitive=False, normalize_result=False).convert('apple', None, None)` returns `'apple'`, preserving default backward-compatible behavior.",
+    "If `case_sensitive=True`, `normalize_result` has no effect and matching proceeds as normal.",
+    "`to_info_dict()` of `Choice` includes `'normalize_result': self.normalize_result`."
+  ],
+  "source_files": [
+    "src/click/types.py"
+  ]
+}

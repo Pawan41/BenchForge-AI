@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="0.015" timestamp="2026-12-05T09:58:40.925345+00:00" hostname="afb3899f294e"><testcase classname="test_feature" name="test_help_formatter_custom_col_spacing" time="0.003" /><testcase classname="test_feature" name="test_context_formatter_col_spacing_pass_through" time="0.000" /><testcase classname="test_feature" name="test_context_command_help_with_custom_col_spacing" time="0.001"><failure message="AssertionError: assert '--opt      Help text for opt' in 'Usage: cli [OPTIONS]\n\nOptions:\n  --opt TEXT      Help text for opt\n  --help          Show this message and exit.\n'&#10; +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --opt TEXT      Help text for opt\n  --help          Show this message and exit.\n' = &lt;Result okay&gt;.output">def test_context_command_help_with_custom_col_spacing():
+        import click
+        from click.testing import CliRunner
+    
+        @click.command(context_settings={"formatter_col_spacing": 6})
+        @click.option("--opt", help="Help text for opt")
+        def cli(opt):
+            pass
+    
+        runner = CliRunner()
+        res = runner.invoke(cli, ["--help"])
+        assert res.exit_code == 0
+&gt;       assert "--opt      Help text for opt" in res.output
+E       AssertionError: assert '--opt      Help text for opt' in 'Usage: cli [OPTIONS]\n\nOptions:\n  --opt TEXT      Help text for opt\n  --help          Show this message and exit.\n'
+E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --opt TEXT      Help text for opt\n  --help          Show this message and exit.\n' = &lt;Result okay&gt;.output
+
+/tests/test_feature.py:45: AssertionError</failure></testcase><testcase classname="test_feature" name="test_subcontext_inherits_formatter_col_spacing" time="0.000" /><testcase classname="test_feature" name="test_write_dl_text_width_with_custom_col_spacing" time="0.000" /></testsuite></testsuites>

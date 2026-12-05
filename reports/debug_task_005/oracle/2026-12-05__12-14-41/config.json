@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "reports/debug_task_005/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "generated_tasks/task_005"
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="0.023" timestamp="2026-12-05T09:18:44.198398+00:00" hostname="edb87df44a47"><testcase classname="test_feature" name="test_regex_valid_string_pattern" time="0.000"><failure message="ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)">def test_regex_valid_string_pattern():
+&gt;       from click.types import Regex
+E       ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)
+
+/tests/test_feature.py:8: ImportError</failure></testcase><testcase classname="test_feature" name="test_regex_invalid_raises_bad_parameter" time="0.000"><failure message="ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)">def test_regex_invalid_raises_bad_parameter():
+&gt;       from click.types import Regex
+E       ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)
+
+/tests/test_feature.py:23: ImportError</failure></testcase><testcase classname="test_feature" name="test_regex_compiled_pattern_and_flags" time="0.000"><failure message="ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)">def test_regex_compiled_pattern_and_flags():
+&gt;       from click.types import Regex
+E       ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)
+
+/tests/test_feature.py:41: ImportError</failure></testcase><testcase classname="test_feature" name="test_regex_match_entire_false" time="0.000"><failure message="ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)">def test_regex_match_entire_false():
+&gt;       from click.types import Regex
+E       ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)
+
+/tests/test_feature.py:57: ImportError</failure></testcase><testcase classname="test_feature" name="test_regex_metavar_and_help" time="0.000"><failure message="ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)">def test_regex_metavar_and_help():
+&gt;       from click.types import Regex
+E       ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)
+
+/tests/test_feature.py:84: ImportError</failure></testcase><testcase classname="test_feature" name="test_regex_string_pattern_with_flags" time="0.000"><failure message="ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)">def test_regex_string_pattern_with_flags():
+&gt;       from click.types import Regex
+E       ImportError: cannot import name 'Regex' from 'click.types' (/app/src/click/types.py)
+
+/tests/test_feature.py:108: ImportError</failure></testcase></testsuite></testsuites>

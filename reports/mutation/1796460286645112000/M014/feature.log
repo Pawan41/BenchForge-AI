@@ -1,0 +1,65 @@
+F.....                                                                   [100%]
+=================================== FAILURES ===================================
+____________________ test_isolated_filesystem_initial_files ____________________
+
+    def test_isolated_filesystem_initial_files():
+        runner = click.testing.CliRunner()
+    
+        initial_files = {
+            "config.yaml": "key: value",
+            "binary.bin": b"\x00\x01\x02\xff",
+            "nested/subdir/input.txt": "nested content",
+        }
+    
+>       with runner.isolated_filesystem(initial_files=initial_files) as fs_path:
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/anaconda3/envs/benchforge/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/repo/src/click/testing.py:803: in isolated_filesystem
+    destination.parent.mkdir(parents=False, exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/tmp7iok6tsi/nested/subdir')
+mode = 511, parents = False, exist_ok = True
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/tmp7iok6tsi/nested/subdir'
+
+/opt/anaconda3/envs/benchforge/lib/python3.12/pathlib.py:1311: FileNotFoundError
+=============================== warnings summary ===============================
+test_feature.py::test_isolated_filesystem_initial_files
+  /var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:16: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(initial_files=initial_files) as fs_path:
+
+test_feature.py::test_initial_files_empty_mapping
+  /var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:39: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(initial_files={}) as fs_path:
+
+test_feature.py::test_initial_files_reject_parent_traversal
+  /var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:47: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(
+
+test_feature.py::test_initial_files_reject_absolute_path
+  /var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:62: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(
+
+test_feature.py::test_initial_files_cleanup_after_exit
+  /var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:75: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(
+
+test_feature.py::test_initial_files_invalid_content
+  /var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py:88: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/mutation/1796460286645112000/M014/feature.xml -
+=========================== short test summary info ============================
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-o6tpw1rc/test_feature.py::test_isolated_filesystem_initial_files
+1 failed, 5 passed, 6 warnings in 0.05s

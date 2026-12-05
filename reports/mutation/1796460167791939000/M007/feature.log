@@ -1,0 +1,62 @@
+FF.FF                                                                    [100%]
+=================================== FAILURES ===================================
+________________________ test_hidden_cursor_interactive ________________________
+
+    def test_hidden_cursor_interactive():
+        stream = DummyTTY()
+        with click.termui.hidden_cursor(file=stream):
+>           assert stream.getvalue() == "\033[?25l"
+E           AssertionError: assert '' == '\x1b[?25l'
+E             
+E             - [?25l
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-j0xnm455/test_feature.py:19: AssertionError
+______________________ test_hidden_cursor_default_stream _______________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105970b90>
+
+    def test_hidden_cursor_default_stream(monkeypatch):
+        stream = DummyTTY()
+        monkeypatch.setattr(click.termui.sys, "stdout", stream)
+        with click.termui.hidden_cursor():
+>           assert stream.getvalue() == "\033[?25l"
+E           AssertionError: assert '' == '\x1b[?25l'
+E             
+E             - [?25l
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-j0xnm455/test_feature.py:27: AssertionError
+___________________ test_hidden_cursor_restores_on_exception ___________________
+
+    def test_hidden_cursor_restores_on_exception():
+        stream = DummyTTY()
+        with pytest.raises(RuntimeError):
+            with click.termui.hidden_cursor(file=stream):
+                raise RuntimeError("boom")
+>       assert stream.getvalue() == "\033[?25l\033[?25h"
+E       AssertionError: assert '\x1b[?25h' == '\x1b[?25l\x1b[?25h'
+E         
+E         - [?25l[?25h
+E         + [?25h
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-j0xnm455/test_feature.py:43: AssertionError
+______________ test_hidden_cursor_restores_on_keyboard_interrupt _______________
+
+    def test_hidden_cursor_restores_on_keyboard_interrupt():
+        stream = DummyTTY()
+        with pytest.raises(KeyboardInterrupt):
+            with click.termui.hidden_cursor(file=stream):
+                raise KeyboardInterrupt()
+>       assert stream.getvalue() == "\033[?25l\033[?25h"
+E       AssertionError: assert '\x1b[?25h' == '\x1b[?25l\x1b[?25h'
+E         
+E         - [?25l[?25h
+E         + [?25h
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-j0xnm455/test_feature.py:51: AssertionError
+- generated xml file: /Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/mutation/1796460167791939000/M007/feature.xml -
+=========================== short test summary info ============================
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-j0xnm455/test_feature.py::test_hidden_cursor_interactive
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-j0xnm455/test_feature.py::test_hidden_cursor_default_stream
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-j0xnm455/test_feature.py::test_hidden_cursor_restores_on_exception
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-j0xnm455/test_feature.py::test_hidden_cursor_restores_on_keyboard_interrupt
+4 failed, 1 passed in 0.03s

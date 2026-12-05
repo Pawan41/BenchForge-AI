@@ -1,0 +1,73 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..6d9a439 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -885,6 +886,60 @@ class BoolParamType(ParamType[bool]):
+         return "BOOL"
+ 
+ 
++class Regex(ParamType[str]):
++    """Validates string inputs against a regular expression pattern.
++
++    :param pattern: A pattern string or compiled :class:`re.Pattern`.
++    :param flags: Regex flags passed to :func:`re.compile` if ``pattern`` is a string.
++    :param match_entire: If True, uses :func:`re.fullmatch`; otherwise uses :func:`re.search`.
++    :param name: Optional custom metavar name for help output.
++    """
++
++    name: str = "regex"
++
++    def __init__(
++        self,
++        pattern: str | t.Pattern[str],
++        flags: int = 0,
++        match_entire: bool = True,
++        name: str | None = None,
++    ) -> None:
++        if isinstance(pattern, str):
++            self.pattern: t.Pattern[str] = re.compile(pattern, flags)
++        else:
++            self.pattern = pattern
++        self.match_entire: bool = match_entire
++        if name is not None:
++            self.name = name
++        else:
++            self.name = self.pattern.pattern
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        return self.name
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> str:
++        text = str(value)
++        match = (
++            self.pattern.fullmatch(text)
++            if self.match_entire
++            else self.pattern.search(text)
++        )
++        if match is None:
++            self.fail(
++                _("{value!r} does not match the pattern {pattern!r}.").format(
++                    value=value, pattern=self.pattern.pattern
++                ),
++                param,
++                ctx,
++            )
++        return text
++
++    def __repr__(self) -> str:
++        return f"Regex({self.pattern.pattern!r})"
++
++
+ class UUIDParameterType(ParamType[uuid.UUID]):
+     name = "uuid"
+ 

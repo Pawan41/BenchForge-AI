@@ -1,0 +1,26 @@
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+_____________________ test_regex_string_pattern_with_flags _____________________
+
+    def test_regex_string_pattern_with_flags():
+        from click.types import Regex
+    
+        regex_type = Regex(r"[a-z]+", flags=re.IGNORECASE)
+    
+        @click.command()
+        @click.argument("word", type=regex_type)
+        def cli(word):
+            click.echo(word)
+    
+        runner = CliRunner()
+    
+        result = runner.invoke(cli, ["HELLO"])
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-pbxyz0l7/test_feature.py:120: AssertionError
+- generated xml file: /Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/mutation/1796460286645112000/M001/feature.xml -
+=========================== short test summary info ============================
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-pbxyz0l7/test_feature.py::test_regex_string_pattern_with_flags
+1 failed, 5 passed in 0.04s

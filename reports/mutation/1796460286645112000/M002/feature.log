@@ -1,0 +1,81 @@
+.F.F.F                                                                   [100%]
+=================================== FAILURES ===================================
+___________________ test_regex_invalid_raises_bad_parameter ____________________
+
+    def test_regex_invalid_raises_bad_parameter():
+        from click.types import Regex
+        regex_type = Regex(r"^\d{3}-\d{2}-\d{4}$")
+    
+        @click.command()
+        @click.option("--ssn", type=regex_type)
+        def cli(ssn):
+            click.echo(f"SSN: {ssn}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--ssn", "invalid-ssn"])
+>       assert result.exit_code != 0
+E       assert 0 != 0
+E        +  where 0 = <Result okay>.exit_code
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-pbxyz0l7/test_feature.py:33: AssertionError
+________________________ test_regex_match_entire_false _________________________
+
+    def test_regex_match_entire_false():
+        from click.types import Regex
+        # Partial matching
+        regex_type = Regex(r"\d{3}", match_entire=False)
+    
+        @click.command()
+        @click.option("--code", type=regex_type)
+        def cli(code):
+            click.echo(f"Code: {code}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--code", "abc123xyz"])
+        assert result.exit_code == 0
+        assert result.output == "Code: abc123xyz\n"
+    
+        # Full match fails if match_entire=True (default)
+        regex_full = Regex(r"\d{3}")
+    
+        @click.command()
+        @click.option("--code", type=regex_full)
+        def cli2(code):
+            click.echo(f"Code: {code}")
+    
+        result2 = runner.invoke(cli2, ["--code", "abc123xyz"])
+>       assert result2.exit_code != 0
+E       assert 0 != 0
+E        +  where 0 = <Result okay>.exit_code
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-pbxyz0l7/test_feature.py:80: AssertionError
+_____________________ test_regex_string_pattern_with_flags _____________________
+
+    def test_regex_string_pattern_with_flags():
+        from click.types import Regex
+    
+        regex_type = Regex(r"[a-z]+", flags=re.IGNORECASE)
+    
+        @click.command()
+        @click.argument("word", type=regex_type)
+        def cli(word):
+            click.echo(word)
+    
+        runner = CliRunner()
+    
+        result = runner.invoke(cli, ["HELLO"])
+        assert result.exit_code == 0
+        assert result.output == "HELLO\n"
+    
+        result = runner.invoke(cli, ["123"])
+>       assert result.exit_code != 0
+E       assert 0 != 0
+E        +  where 0 = <Result okay>.exit_code
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-pbxyz0l7/test_feature.py:124: AssertionError
+- generated xml file: /Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/mutation/1796460286645112000/M002/feature.xml -
+=========================== short test summary info ============================
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-pbxyz0l7/test_feature.py::test_regex_invalid_raises_bad_parameter
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-pbxyz0l7/test_feature.py::test_regex_match_entire_false
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-pbxyz0l7/test_feature.py::test_regex_string_pattern_with_flags
+3 failed, 3 passed in 0.04s

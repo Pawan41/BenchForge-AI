@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-05__12-08-26",
+    "jobs_dir": "reports/debug_task_004/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "generated_tasks/task_004"
+        }
+    ]
+}

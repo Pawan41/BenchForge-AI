@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "reward": 0.0,
+  "regression": {
+    "total": 2459,
+    "passed": 2434,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 25
+  },
+  "feature": {
+    "total": 4,
+    "passed": 0,
+    "failed": 4,
+    "errors": 0,
+    "skipped": 0
+  }
+}

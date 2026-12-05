@@ -1,0 +1,25 @@
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+______________________ test_dry_run_option_custom_kwargs _______________________
+
+    def test_dry_run_option_custom_kwargs():
+        from click.decorators import dry_run_option
+        custom_help = "Do not actually execute actions."
+    
+        @click.command()
+        @dry_run_option(help=custom_help)
+        def cli(dry_run: bool):
+            click.echo(f"dry_run={dry_run}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--help"])
+        assert result.exit_code == 0
+>       assert custom_help in result.output
+E       AssertionError: assert 'Do not actually execute actions.' in 'Usage: cli [OPTIONS]\n\nOptions:\n  --dry-run  Dry run\n  --help     Show this message and exit.\n'
+E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --dry-run  Dry run\n  --help     Show this message and exit.\n' = <Result okay>.output
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-tpy2fzvq/test_feature.py:47: AssertionError
+- generated xml file: /Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/mutation/1796460286645112000/M012/feature.xml -
+=========================== short test summary info ============================
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-tpy2fzvq/test_feature.py::test_dry_run_option_custom_kwargs
+1 failed, 2 passed in 0.03s

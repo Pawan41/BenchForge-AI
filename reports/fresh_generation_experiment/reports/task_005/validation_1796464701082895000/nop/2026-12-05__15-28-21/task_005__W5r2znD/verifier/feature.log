@@ -1,0 +1,84 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+____________________ test_help_formatter_custom_col_spacing ____________________
+
+    def test_help_formatter_custom_col_spacing():
+        from click.formatting import HelpFormatter
+    
+        formatter_default = HelpFormatter()
+        formatter_default.write_dl([("--foo", "foo description"), ("--bar", "bar description")])
+        out_default = formatter_default.getvalue()
+        assert "--foo  foo description\n" in out_default
+    
+>       formatter_custom = HelpFormatter(col_spacing=4)
+E       TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'col_spacing'
+
+/tests/test_feature.py:12: TypeError
+_______________ test_context_formatter_col_spacing_pass_through ________________
+
+    def test_context_formatter_col_spacing_pass_through():
+        import click
+        from click.formatting import HelpFormatter
+    
+        @click.command(context_settings={"formatter_col_spacing": 4})
+        @click.option("--alpha", help="Alpha description")
+        def cli(alpha):
+            pass
+    
+>       ctx = click.Context(cli, formatter_col_spacing=4)
+E       TypeError: Context.__init__() got an unexpected keyword argument 'formatter_col_spacing'
+
+/tests/test_feature.py:27: TypeError
+______________ test_context_command_help_with_custom_col_spacing _______________
+
+    def test_context_command_help_with_custom_col_spacing():
+        import click
+        from click.testing import CliRunner
+    
+        @click.command(context_settings={"formatter_col_spacing": 6})
+        @click.option("--opt", help="Help text for opt")
+        def cli(opt):
+            pass
+    
+        runner = CliRunner()
+        res = runner.invoke(cli, ["--help"])
+>       assert res.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'formatter_col_spacing'")>.exit_code
+
+/tests/test_feature.py:44: AssertionError
+________________ test_subcontext_inherits_formatter_col_spacing ________________
+
+    def test_subcontext_inherits_formatter_col_spacing():
+        import click
+    
+        @click.group(context_settings={"formatter_col_spacing": 5})
+        def root():
+            pass
+    
+        @root.command()
+        def sub():
+            pass
+    
+>       root_ctx = click.Context(root, formatter_col_spacing=5)
+E       TypeError: Context.__init__() got an unexpected keyword argument 'formatter_col_spacing'
+
+/tests/test_feature.py:59: TypeError
+_______________ test_write_dl_text_width_with_custom_col_spacing _______________
+
+    def test_write_dl_text_width_with_custom_col_spacing():
+        from click.formatting import HelpFormatter
+    
+        # Test that row wrapping takes col_spacing into account
+>       formatter = HelpFormatter(width=50, col_spacing=10)
+E       TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'col_spacing'
+
+/tests/test_feature.py:70: TypeError
+---------------- generated xml file: /logs/verifier/feature.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_help_formatter_custom_col_spacing - Typ...
+FAILED ../tests/test_feature.py::test_context_formatter_col_spacing_pass_through
+FAILED ../tests/test_feature.py::test_context_command_help_with_custom_col_spacing
+FAILED ../tests/test_feature.py::test_subcontext_inherits_formatter_col_spacing
+FAILED ../tests/test_feature.py::test_write_dl_text_width_with_custom_col_spacing
+5 failed in 0.02s

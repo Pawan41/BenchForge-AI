@@ -1,0 +1,27 @@
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..f8265cc 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -377,6 +377,22 @@ def option(
+     return decorator
+ 
+ 
++def dry_run_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
++    """Add a ``--dry-run`` boolean flag option to Click commands.
++
++    :param param_decls: One or more option names. Defaults to the single
++        value ``"--dry-run"``.
++    :param kwargs: Extra arguments are passed to :func:`option`.
++    """
++    if not param_decls:
++        param_decls = ("--dry-run",)
++
++    kwargs.setdefault("is_flag", True)
++    kwargs.setdefault("default", False)
++    kwargs.setdefault("help", _("Perform a dry run without making modifications."))
++    return option(*param_decls, **kwargs)
++
++
+ def confirmation_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     """Add a ``--yes`` option which shows a prompt before continuing if
+     not passed. If the prompt is declined, the program will exit.

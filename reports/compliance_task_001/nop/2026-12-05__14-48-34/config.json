@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-05__14-48-34",
+    "jobs_dir": "reports/compliance_task_001/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "generated_tasks/task_001"
+        }
+    ]
+}

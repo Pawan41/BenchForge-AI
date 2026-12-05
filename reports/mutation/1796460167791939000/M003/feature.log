@@ -1,0 +1,25 @@
+...F.                                                                    [100%]
+=================================== FAILURES ===================================
+________________________ test_regex_match_entire_false _________________________
+
+    def test_regex_match_entire_false():
+        from click.types import Regex
+        # Partial matching
+        regex_type = Regex(r"\d{3}", match_entire=False)
+    
+        @click.command()
+        @click.option("--code", type=regex_type)
+        def cli(code):
+            click.echo(f"Code: {code}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--code", "abc123xyz"])
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-jisn5la2/test_feature.py:68: AssertionError
+- generated xml file: /Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/mutation/1796460167791939000/M003/feature.xml -
+=========================== short test summary info ============================
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-jisn5la2/test_feature.py::test_regex_match_entire_false
+1 failed, 4 passed in 0.04s

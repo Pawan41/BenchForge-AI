@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "/tmp/benchforge-crash-test/task_001"
+    },
+    "trial_name": "task_001__vmEceLb",
+    "trials_dir": "reports/infrastructure_failure_test/2026-12-05__14-57-19",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "27750f04-c39f-43bf-83f1-9f053bea6164"
+}

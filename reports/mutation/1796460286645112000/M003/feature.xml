@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="0.038" timestamp="2026-12-05T14:14:47.211645+05:30" hostname="192.168.1.12"><testcase classname="test_feature" name="test_regex_valid_string_pattern" time="0.000" /><testcase classname="test_feature" name="test_regex_invalid_raises_bad_parameter" time="0.001" /><testcase classname="test_feature" name="test_regex_compiled_pattern_and_flags" time="0.000" /><testcase classname="test_feature" name="test_regex_match_entire_false" time="0.000"><failure message="assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code">def test_regex_match_entire_false():
+        from click.types import Regex
+        # Partial matching
+        regex_type = Regex(r"\d{3}", match_entire=False)
+    
+        @click.command()
+        @click.option("--code", type=regex_type)
+        def cli(code):
+            click.echo(f"Code: {code}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--code", "abc123xyz"])
+&gt;       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-pbxyz0l7/test_feature.py:68: AssertionError</failure></testcase><testcase classname="test_feature" name="test_regex_metavar_and_help" time="0.000" /><testcase classname="test_feature" name="test_regex_string_pattern_with_flags" time="0.000" /></testsuite></testsuites>

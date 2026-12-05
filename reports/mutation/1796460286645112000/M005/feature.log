@@ -1,0 +1,117 @@
+FFFF....F                                                                [100%]
+=================================== FAILURES ===================================
+____________________ test_format_table_headers_and_divider _____________________
+
+    def test_format_table_headers_and_divider():
+        from click.formatting import format_table
+        headers = ["Name", "Role"]
+        rows = [["Alice", "Admin"], ["Bob", "User"]]
+        result = format_table(headers, rows)
+        lines = result.splitlines()
+    
+        assert len(lines) == 4
+>       assert lines[0] == "Name   Role "
+E       AssertionError: assert 'Name  Role' == 'Name   Role '
+E         
+E         - Name   Role 
+E         ?       -    -
+E         + Name  Role
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-oyropqlm/test_feature.py:14: AssertionError
+_________________________ test_format_table_no_headers _________________________
+
+    def test_format_table_no_headers():
+        from click.formatting import format_table
+        rows = [["Alice", "Admin"], ["Bob", "User"]]
+        result = format_table(None, rows)
+        lines = result.splitlines()
+    
+        assert len(lines) == 2
+        assert lines[0] == "Alice  Admin"
+>       assert lines[1] == "Bob    User "
+E       AssertionError: assert 'Bob  User' == 'Bob    User '
+E         
+E         - Bob    User 
+E         ?    --      -
+E         + Bob  User
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-oyropqlm/test_feature.py:28: AssertionError
+_______________________ test_format_table_ansi_awareness _______________________
+
+    def test_format_table_ansi_awareness():
+        from click.formatting import format_table
+        styled_alice = style("Alice", fg="red", bold=True)
+        styled_admin = style("Admin", fg="green")
+        headers = ["Name", "Role"]
+        rows = [[styled_alice, styled_admin], ["Bob", "User"]]
+    
+        result = format_table(headers, rows)
+        plain_lines = [strip_ansi(line) for line in result.splitlines()]
+    
+        # Visible width should match plain alignment identically
+>       assert plain_lines[0] == "Name   Role "
+E       AssertionError: assert 'Name  Role' == 'Name   Role '
+E         
+E         - Name   Role 
+E         ?       -    -
+E         + Name  Role
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-oyropqlm/test_feature.py:42: AssertionError
+________________________ test_format_table_uneven_rows _________________________
+
+    def test_format_table_uneven_rows():
+        from click.formatting import format_table
+        headers = ["Col1", "Col2", "Col3"]
+        rows = [
+            ["A"],
+            ["B", "C"],
+            ["D", "E", "F"],
+        ]
+        result = format_table(headers, rows)
+        lines = result.splitlines()
+    
+        assert len(lines) == 5
+        assert lines[0] == "Col1  Col2  Col3"
+        assert lines[1] == "----  ----  ----"
+>       assert lines[2] == "A" + " " * 15
+E       AssertionError: assert 'A    ' == 'A               '
+E         
+E         - A               
+E         + A
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-oyropqlm/test_feature.py:62: AssertionError
+__________________ test_format_table_ansi_short_cell_padding ___________________
+
+    def test_format_table_ansi_short_cell_padding():
+        from click.formatting import format_table
+    
+        styled_bob = style("Bob", fg="red", bold=True)
+        styled_user = style("User", fg="green")
+    
+        result = format_table(
+            ["Name", "Role"],
+            [
+                [styled_bob, styled_user],
+                ["Alice", "Admin"],
+            ],
+        )
+    
+        lines = result.splitlines()
+        plain_lines = [strip_ansi(line) for line in lines]
+    
+>       assert plain_lines[0] == "Name   Role "
+E       AssertionError: assert 'Name  Role' == 'Name   Role '
+E         
+E         - Name   Role 
+E         ?       -    -
+E         + Name  Role
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-oyropqlm/test_feature.py:128: AssertionError
+- generated xml file: /Users/pawankumar/Downloads/Innodata_AI_Hackathon/BenchForge-AI/reports/mutation/1796460286645112000/M005/feature.xml -
+=========================== short test summary info ============================
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-oyropqlm/test_feature.py::test_format_table_headers_and_divider
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-oyropqlm/test_feature.py::test_format_table_no_headers
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-oyropqlm/test_feature.py::test_format_table_ansi_awareness
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-oyropqlm/test_feature.py::test_format_table_uneven_rows
+FAILED ../../../../../../../../var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-oyropqlm/test_feature.py::test_format_table_ansi_short_cell_padding
+5 failed, 4 passed in 0.04s

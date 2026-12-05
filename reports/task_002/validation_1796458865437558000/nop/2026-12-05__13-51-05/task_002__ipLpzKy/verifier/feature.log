@@ -1,0 +1,69 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+____________________ test_format_table_headers_and_divider _____________________
+
+    def test_format_table_headers_and_divider():
+>       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:7: ImportError
+_________________________ test_format_table_no_headers _________________________
+
+    def test_format_table_no_headers():
+>       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:21: ImportError
+_______________________ test_format_table_ansi_awareness _______________________
+
+    def test_format_table_ansi_awareness():
+>       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:32: ImportError
+________________________ test_format_table_uneven_rows _________________________
+
+    def test_format_table_uneven_rows():
+>       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:49: ImportError
+_______________________ test_format_table_custom_spacing _______________________
+
+    def test_format_table_custom_spacing():
+>       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:68: ImportError
+_________________________ test_format_table_max_width __________________________
+
+    def test_format_table_max_width():
+>       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:80: ImportError
+_________________ test_format_table_preserves_wrapped_content __________________
+
+    def test_format_table_preserves_wrapped_content():
+>       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:91: ImportError
+______________________ test_format_table_impossible_width ______________________
+
+    def test_format_table_impossible_width():
+>       from click.formatting import format_table
+E       ImportError: cannot import name 'format_table' from 'click.formatting' (/app/src/click/formatting.py)
+
+/tests/test_feature.py:105: ImportError
+---------------- generated xml file: /logs/verifier/feature.xml ----------------
+=========================== short test summary info ============================
+FAILED ../tests/test_feature.py::test_format_table_headers_and_divider - Impo...
+FAILED ../tests/test_feature.py::test_format_table_no_headers - ImportError: ...
+FAILED ../tests/test_feature.py::test_format_table_ansi_awareness - ImportErr...
+FAILED ../tests/test_feature.py::test_format_table_uneven_rows - ImportError:...
+FAILED ../tests/test_feature.py::test_format_table_custom_spacing - ImportErr...
+FAILED ../tests/test_feature.py::test_format_table_max_width - ImportError: c...
+FAILED ../tests/test_feature.py::test_format_table_preserves_wrapped_content
+FAILED ../tests/test_feature.py::test_format_table_impossible_width - ImportE...
+8 failed in 0.03s

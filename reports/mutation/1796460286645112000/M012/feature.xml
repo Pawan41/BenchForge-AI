@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="0.035" timestamp="2026-12-05T14:14:48.900860+05:30" hostname="192.168.1.12"><testcase classname="test_feature" name="test_dry_run_option_default" time="0.000" /><testcase classname="test_feature" name="test_dry_run_option_custom_decls" time="0.000" /><testcase classname="test_feature" name="test_dry_run_option_custom_kwargs" time="0.001"><failure message="AssertionError: assert 'Do not actually execute actions.' in 'Usage: cli [OPTIONS]\n\nOptions:\n  --dry-run  Dry run\n  --help     Show this message and exit.\n'&#10; +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --dry-run  Dry run\n  --help     Show this message and exit.\n' = &lt;Result okay&gt;.output">def test_dry_run_option_custom_kwargs():
+        from click.decorators import dry_run_option
+        custom_help = "Do not actually execute actions."
+    
+        @click.command()
+        @dry_run_option(help=custom_help)
+        def cli(dry_run: bool):
+            click.echo(f"dry_run={dry_run}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, ["--help"])
+        assert result.exit_code == 0
+&gt;       assert custom_help in result.output
+E       AssertionError: assert 'Do not actually execute actions.' in 'Usage: cli [OPTIONS]\n\nOptions:\n  --dry-run  Dry run\n  --help     Show this message and exit.\n'
+E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --dry-run  Dry run\n  --help     Show this message and exit.\n' = &lt;Result okay&gt;.output
+
+/var/folders/vt/d24hszhs0bx_5wjd7ngdhts00000gn/T/benchforge-mut-tpy2fzvq/test_feature.py:47: AssertionError</failure></testcase></testsuite></testsuites>
