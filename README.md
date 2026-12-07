@@ -240,7 +240,7 @@ The upstream checkout under `workspace/` is recreated locally and excluded from 
 
 ## Team
 
-**CrackInnoData** — Innodata AI Hackathon,**
+**CrackInnoData — Innodata AI Hackathon,**
 **Track 1:** Coding Task Factory.
 **Team Leader:** Pawan Kumar  
 **Team Member:** Mansi Surti
